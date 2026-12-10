@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sound Garden — Plant a garden, grow a song · Inventorium Labs</title>
+    <meta name="description" content="Sound Garden is a free Inventorium Labs playground: plant a glowing garden on a floating island, and every plant plays a note. No install, no sign-ups, Chromebook-friendly." />
+    <meta name="theme-color" content="#FFF8EC" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content="Sound Garden · Inventorium Labs" />
+    <meta property="og:description" content="Plant a garden, grow a song. A free digital playground for curious minds." />
+    <meta property="og:image" content="img/hero.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+    <script>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="nav" id="nav">
+      <div class="wrap nav__in">
+        <a class="brand" href="https://inventoriumlabs.com" aria-label="Inventorium Labs home">
+          <span class="logo">
+            <span class="logo__word"><i style="color:#E0694F">I</i><i style="color:#E8944A">n</i><i style="color:#F2C75C">v</i><i style="color:#9DC35B">e</i><i style="color:#67B0BE">n</i><i style="color:#4A7ED6">t</i><i style="color:#7350E2">o</i><i style="color:#DA6699">r</i><i style="color:#E8944A">i</i><i style="color:#9DC35B">u</i><i style="color:#67B0BE">m</i><b>Labs</b></span>
+            <span class="logo__tag">Digital playgrounds for curious minds</span>
+          </span>
+        </a>
+        <ul class="nav__links" id="navlinks">
+          <li><a href="#how" style="--c:var(--lime)">How it works</a></li>
+          <li><a href="#plants" style="--c:var(--pink);--cc:#fff">Plants</a></li>
+          <li><a href="#gardeners" style="--c:var(--orange)">Gardeners</a></li>
+          <li><a href="#songs" style="--c:var(--sg-violet);--cc:#fff">Songs</a></li>
+          <li><a href="#grown-ups" style="--c:var(--blue);--cc:#fff">Grown-ups</a></li>
+        </ul>
+        <a class="btn btn--yellow btn--sm nav__cta" href="play.html">▶ Let’s play</a>
+        <button class="nav__toggle" id="navtoggle" aria-expanded="false" aria-controls="navlinks" aria-label="Open menu">☰</button>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ============ Hero ============ -->
+      <section class="hero sg" id="top">
+        <div class="stars" aria-hidden="true"></div>
+        <div class="wrap hero__in">
+          <div class="hero__text">
+            <span class="tag tag--pink">🎵 New playground · Grades 6–10</span>
+            <h1 class="sg-title">Sound<br />Garden</h1>
+            <p class="sg-tagline">Plant a garden. Grow a song.</p>
+            <p class="lead">
+              A cartoon island floats in a twilight sky. Every plant is an instrument, a little gardener walks the
+              rows like a playhead, and <strong>the garden is the music</strong>. Flowers chime, mushrooms drum,
+              trees hum the bass, and crystals sparkle.
+            </p>
+            <ul class="chips">
+              <li class="chip">🆓 Free</li>
+              <li class="chip">⬇️ Nothing to install</li>
+              <li class="chip">🙈 No sign-ups</li>
+              <li class="chip">💻 Chromebook-friendly</li>
+            </ul>
+            <div class="ctas">
+              <a class="btn btn--yellow btn--lg" href="play.html">▶ Start planting</a>
+              <a class="btn btn--ghost" href="#songs">🎧 Hear the songs</a>
+            </div>
+          </div>
+          <div class="hero__art">
+            <figure class="shot">
+              <img src="img/hero.jpg" alt="The Sound Garden island at night: a glowing grid of flowers, mushrooms and trees, with a gardener hopping along the front row." width="1440" height="900" />
+            </figure>
+            <p class="hoo" aria-hidden="true">🦉 Hoo! Tap a seed, then a tile!</p>
+          </div>
+        </div>
+        <div class="floor" aria-hidden="true"></div>
+      </section>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker__row">
+          <span>🌷 Flowers chime</span><span>🍄 Mushrooms drum</span><span>🌳 Trees play bass</span><span>🌿 Ferns hum chords</span><span>💎 Crystals sparkle</span><span>🦉 Tips from Hazel the owl</span><span>🧑‍🌾 10 gardeners</span><span>🌙 Dusk to night</span><span>🔗 Share with a link</span><span>💻 Runs on Chromebooks</span>
+          <span>🌷 Flowers chime</span><span>🍄 Mushrooms drum</span><span>🌳 Trees play bass</span><span>🌿 Ferns hum chords</span><span>💎 Crystals sparkle</span><span>🦉 Tips from Hazel the owl</span><span>🧑‍🌾 10 gardeners</span><span>🌙 Dusk to night</span><span>🔗 Share with a link</span><span>💻 Runs on Chromebooks</span>
+        </div>
+      </div>
+
+      <!-- ============ How it works ============ -->
+      <section class="sec" id="how">
+        <div class="wrap">
+          <div class="sec__head rv">
+            <span class="tag tag--lime">🌱 How it works</span>
+            <h2>Five steps to a song.</h2>
+            <p class="sub">No notes to read and no wrong answers. The garden is locked to a happy scale, so every garden sounds good.</p>
+          </div>
+          <ol class="steps">
+            <li class="step rv" style="--c:var(--lime);--rot:-2deg"><b>1</b><span class="step__icon">🌱</span><h3>Plant</h3><p>Pick a seed from the tray, then tap a tile. Higher rows play higher notes.</p></li>
+            <li class="step rv" style="--c:var(--yellow);--rot:1.5deg"><b>2</b><span class="step__icon">🎧</span><h3>Listen</h3><p>Press play. Your gardener hops along the rows, and every plant they pass bounces, glows and sings.</p></li>
+            <li class="step rv" style="--c:var(--teal);--rot:-1deg"><b>3</b><span class="step__icon">✋</span><h3>Tweak</h3><p>Move, swap or prune plants. Change the tempo, or slide from dusk to night.</p></li>
+            <li class="step rv" style="--c:var(--pink);--rot:2deg"><b>4</b><span class="step__icon">🌳</span><h3>Grow</h3><p>Plants that play often grow bigger, and each new stage adds another layer of sound.</p></li>
+            <li class="step rv" style="--c:var(--purple);--rot:-1.5deg"><b>5</b><span class="step__icon">🔗</span><h3>Share</h3><p>Save your garden and send the link, so a friend can open your song and hear it too.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ Plants ============ -->
+      <section class="sec sec--dots" id="plants">
+        <div class="wrap">
+          <div class="sec__head rv">
+            <span class="tag tag--pink">🌷 Five families</span>
+            <h2>Every plant is an instrument.</h2>
+            <p class="sub">Each family plays a different part of the song. Mix them up and you’ve got a band.</p>
+          </div>
+          <div class="families">
+            <article class="fam rv" style="--c:#FF8CC6;--rot:-1.5deg"><span class="fam__emoji">🌷</span><h3>Flowers</h3><p class="fam__role">Chimes · Melody</p><p>Bell-like notes that carry the tune. Plant them high for bright notes, low for mellow ones.</p></article>
+            <article class="fam rv" style="--c:#FFB673;--rot:1deg"><span class="fam__emoji">🍄</span><h3>Mushrooms</h3><p class="fam__role">Drums · Beat</p><p>The row picks the drum: a kick at the bottom, then snare, wood block and hi-hat at the top.</p></article>
+            <article class="fam rv" style="--c:#A6F5A0;--rot:-1deg"><span class="fam__emoji">🌳</span><h3>Trees</h3><p class="fam__role">Bass · Low notes</p><p>Deep, warm notes that hold a song together. Trees only grow in the bottom four rows.</p></article>
+            <article class="fam rv" style="--c:#8EEBF2;--rot:1.5deg"><span class="fam__emoji">🌿</span><h3>Ferns</h3><p class="fam__role">Pads · Harmony</p><p>Soft, held chords: a few notes at once that always sound good together.</p></article>
+            <article class="fam rv" style="--c:#C3A3FF;--rot:-2deg"><span class="fam__emoji">💎</span><h3>Crystals</h3><p class="fam__role">Plucks · Sparkle</p><p>Quick, twinkly notes. Grown-up crystals play little arpeggios.</p></article>
+          </div>
+
+          <div class="rows rv">
+            <div class="rows__text">
+              <h3>Try the rows 👉</h3>
+              <p>The garden has 8 rows, and each one is a note. Every row also has its own shape, so you never need to tell notes apart by color alone.</p>
+            </div>
+            <div class="rows__keys" id="rowkeys" role="group" aria-label="Tap a row to hear its note"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Gardeners ============ -->
+      <section class="sec" id="gardeners">
+        <div class="wrap">
+          <div class="sec__head rv">
+            <span class="tag tag--orange">🧑‍🌾 Ten gardeners</span>
+            <h2>Pick who tends your garden.</h2>
+            <p class="sub">Each gardener has a glow color, a garden prop and a way of moving. Dash rolls down the rows in his wheelchair: the fastest gardener on the island!</p>
+          </div>
+          <div class="gardeners" id="gardenerlist"></div>
+        </div>
+      </section>
+
+      <!-- ============ Songs ============ -->
+      <section class="sec sg sg--songs" id="songs">
+        <div class="wrap">
+          <div class="sec__head rv">
+            <span class="tag tag--violet">🎧 The Sound Library</span>
+            <h2>Start with a song.</h2>
+            <p class="sub">Ten songs from the Inventorium Labs team, ready to play. Open one, press ▶, then change anything you like.</p>
+          </div>
+          <div class="filters" id="songfilters" role="group" aria-label="Filter songs by mood"></div>
+          <div class="songs" id="songlist" aria-live="polite">
+            <p class="songs__loading">Loading songs…</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Grown-ups ============ -->
+      <section class="sec" id="grown-ups">
+        <div class="wrap">
+          <div class="sec__head rv">
+            <span class="tag tag--blue">🧑‍🏫 For grown-ups</span>
+            <h2>Big music ideas, hiding in a garden.</h2>
+            <p class="sub">Sound Garden turns music into something you can see and touch. Learners experiment first, and the vocabulary follows.</p>
+          </div>
+          <div class="stats rv">
+            <div class="stat"><b>16</b><span>steps in a loop</span></div>
+            <div class="stat"><b>8</b><span>notes, always in tune</span></div>
+            <div class="stat"><b>15</b><span>plants in 5 families</span></div>
+            <div class="stat"><b>10</b><span>gardeners to pick</span></div>
+          </div>
+          <div class="grown">
+            <article class="g rv"><h3>🥁 Beat &amp; tempo</h3><p>The gardener walks one column per beat. Speed it up or slow it down and hear the whole song change.</p></article>
+            <article class="g rv"><h3>🎼 High &amp; low</h3><p>Pitch is just height. Move a flower up a row and it plays a higher note, every time.</p></article>
+            <article class="g rv"><h3>🔁 Patterns &amp; loops</h3><p>A 16-step loop makes rhythm, repetition and call-and-response easy to spot and easy to build.</p></article>
+            <article class="g rv"><h3>🎚️ Layers</h3><p>Drums, bass, chords and melody each have their own plant, so learners hear how parts fit together.</p></article>
+            <article class="g rv"><h3>🦉 Hazel helps</h3><p>Hazel the owl gives a one-minute tour and short, friendly tips. Each hint shows once, and “Hush, Hazel” turns her off.</p></article>
+            <article class="g rv"><h3>♿ Built for everyone</h3><p>Keyboard controls, shapes as well as colors, a visual beat for muted play, and a calm mode with less glow and bounce.</p></article>
+            <article class="g rv"><h3>🔒 Safe by design</h3><p>No accounts, no names. Shared songs show only a random maker name like “Brave Otter 42” and a word-filtered title.</p></article>
+            <article class="g rv"><h3>⌨️ Coding comes next</h3><p>Coming soon: simple garden rules like <code>when rain: flowers play faster</code>, lined up with the vHedy levels.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Open gate ============ -->
+      <section class="open" id="open">
+        <div class="wrap open__in rv">
+          <h2>The garden gate is open.</h2>
+          <p>Free, in your browser, right now. Plant one seed and see what grows.</p>
+          <a class="btn btn--yellow btn--lg" href="play.html">▶ Start planting</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <div class="foot__in">
+          <div>
+            <span class="brand__word">Inventorium <b>Labs</b></span>
+            <p class="foot__tag">Digital Playgrounds for Curious Minds.</p>
+          </div>
+          <nav aria-label="Footer">
+            <ul>
+              <li><a href="play.html">Play Sound Garden</a></li>
+              <li><a href="https://inventoriumlabs.com/#edusim">Edusim</a></li>
+              <li><a href="#songs">The Sound Library</a></li>
+              <li><a href="https://inventoriumlabs.com/#jasper3d">Jasper3D</a></li>
+              <li><a href="#grown-ups">For grown-ups</a></li>
+              <li><a href="https://inventoriumlabs.com/#spark">Spark’s Adventure</a></li>
+              <li><a href="https://inventoriumlabs.com">All playgrounds</a></li>
+              <li><a href="https://inventoriumlabs.com/#vhedy">vHedy</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="foot__small">
+          <span>© 2026 Inventorium Labs. Made for makers.</span>
+          <span>3D models by Kenney (kenney.nl, CC0).</span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/site/site.js"></script>
+  </body>
+</html>

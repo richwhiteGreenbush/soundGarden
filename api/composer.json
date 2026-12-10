@@ -1,0 +1,14 @@
+{
+  "name": "inventoriumlabs/soundgarden-api",
+  "description": "Sound Garden Sound Library API (Slim + SQLite)",
+  "type": "project",
+  "license": "proprietary",
+  "require": {
+    "php": ">=8.1",
+    "ext-pdo_sqlite": "*",
+    "slim/slim": "^4",
+    "slim/psr7": "^1"
+  },
+  "autoload": { "psr-4": { "SoundGarden\\": "src/" } },
+  "config": { "optimize-autoloader": true }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "sound-garden",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "api": "php -S localhost:8080 -t api api/index.php",
+    "db:init": "php api/bin/init-db.php",
+    "songs": "node tools/songs/compose.mjs && php api/bin/init-db.php"
+  },
+  "dependencies": {
+    "alpinejs": "^3.17.6",
+    "camera-controls": "^3.1.2",
+    "gsap": "^3.15.1",
+    "lil-gui": "^0.21.0",
+    "postprocessing": "^6.39.6",
+    "three": "^0.187.0",
+    "tone": "^15.1.22"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
+}

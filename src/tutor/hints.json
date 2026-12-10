@@ -1,0 +1,66 @@
+{
+  "tour": [
+    {
+      "id": "hello",
+      "text": "Hi, I'm Hazel! First, pick a gardener to tend your garden.",
+      "more": "Use the arrows (or swipe) to meet everyone, then press Choose. You can swap gardeners anytime. It won't change your music.",
+      "until": "gardenerChosen"
+    },
+    {
+      "id": "plant",
+      "text": "Tap a seed in the tray, then tap a tile to plant it!",
+      "more": "Each plant is an instrument. Flowers chime, mushrooms are drums, trees play bass, ferns hum and crystals sparkle.",
+      "until": "planted"
+    },
+    {
+      "id": "play",
+      "text": "Now press Play. Your gardener walks the rows, and every plant they pass plays!",
+      "more": "The gardener walks one column per beat, from left to right, then hops back to the start. That's a loop!",
+      "until": "played"
+    },
+    {
+      "id": "move",
+      "text": "Higher rows play higher notes. Pick the Move tool and slide a plant up or down.",
+      "more": "Look at the labels on the left. Each row is a different note. Row one is the lowest.",
+      "until": "movedRow"
+    },
+    {
+      "id": "drums",
+      "text": "Mushrooms are drums! Plant one to add a beat.",
+      "more": "The row picks the drum: bottom rows are a kick, then snare, then wood block, and the top rows are a hi-hat.",
+      "until": "plantedMushroom"
+    },
+    {
+      "id": "save",
+      "text": "Love your song? Press Save & Share to get a link for your friends.",
+      "more": "Your garden also saves itself in this browser, so it'll be here next time.",
+      "until": "shared"
+    },
+    {
+      "id": "done",
+      "text": "You did it! Tap my owl button anytime if you want a tip.",
+      "more": "Try the night slider, or let your plants play a while. Plants that play often grow and add more sound!",
+      "until": "ack"
+    }
+  ],
+  "hints": [
+    { "id": "empty20", "text": "Tap a seed, then tap a tile to plant it!" },
+    { "id": "sameRow", "text": "Try moving a flower higher. Higher rows play higher notes." },
+    { "id": "noDrums", "text": "Mushrooms are drums. Put one at the start of a row for a beat." },
+    { "id": "crowded", "text": "Gardens sound best with a little space. Try pruning a plant or two." },
+    { "id": "rain", "text": "Rain makes flowers play faster. Listen!" },
+    { "id": "rule", "text": "You can tell the garden what to do now. Try: when rain: flowers play faster." },
+    { "id": "shared", "text": "Nice! Share your link so a friend can open your song." },
+    { "id": "grew", "text": "A plant grew! Plants that play often grow, and bigger plants add extra sound." },
+    { "id": "night", "text": "At night the garden echoes, and the fireflies come out to dance." },
+    { "id": "treeRow", "text": "Trees play deep bass notes, so they only grow in the bottom four rows." }
+  ],
+  "musicTips": [
+    { "id": "tip_rhythm", "text": "Did you know? Rhythm is the pattern of when sounds happen. Try mushrooms on every 4th step." },
+    { "id": "tip_highlow", "text": "Did you know? High notes sound bright and light. Low notes sound deep and strong." },
+    { "id": "tip_repeat", "text": "Did you know? Songs love repeating patterns. Try copying a pattern from one half of the garden to the other." },
+    { "id": "tip_bass", "text": "Did you know? A bass line holds a song together. Try a tree at the very start of the loop." },
+    { "id": "tip_space", "text": "Did you know? Silence is part of music too. Empty steps give your song room to breathe." },
+    { "id": "tip_chords", "text": "Did you know? Ferns play chords: a few notes at once that sound good together." }
+  ]
+}

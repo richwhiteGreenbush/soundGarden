@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#2A2360" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <title>Sound Garden · Inventorium Labs</title>
+    <meta name="description" content="Plant a garden, grow a song. A free Inventorium Labs digital playground." />
+  </head>
+  <body>
+    <canvas id="scene" tabindex="0" aria-label="Garden grid. Arrow keys move the cursor, Space plants, Delete prunes, P plays."></canvas>
+
+    <div id="ui" x-data>
+      <!-- Loading -->
+      <div class="loading" x-show="$store.sg.loading" x-transition.opacity>
+        <div class="loading-card">
+          <div class="loading-sprout" aria-hidden="true">🌱</div>
+          <h1>Sound Garden</h1>
+          <p x-text="$store.sg.error || $store.sg.loadingText"></p>
+        </div>
+      </div>
+
+      <!-- Top bar -->
+      <header class="topbar" x-show="!$store.sg.loading && !$store.sg.pickerOpen" x-cloak>
+        <a class="brand" href="./" title="Sound Garden home">
+          <span class="brand-mark" aria-hidden="true">✿</span>
+          <span class="brand-name">Sound Garden</span>
+        </a>
+
+        <div class="panel transport" role="group" aria-label="Music controls">
+          <button class="btn btn-play" @click="$store.sg.togglePlay()"
+            :aria-label="$store.sg.playing ? 'Pause' : 'Play'" :class="{ on: $store.sg.playing }">
+            <span x-text="$store.sg.playing ? '❚❚' : '▶'"></span>
+          </button>
+          <button class="btn btn-icon" @click="$store.sg.stop()" aria-label="Stop and go back to the start" title="Back to start">■</button>
+          <span class="beat-dot" :class="{ on: $store.sg.beat }" aria-hidden="true" title="Beat"></span>
+          <label class="slider-label">
+            <span class="lbl">Tempo</span>
+            <input type="range" min="70" max="140" step="1" :value="$store.sg.tempo"
+              @input="$store.sg.setTempo($event.target.value)" aria-label="Tempo in beats per minute" />
+            <span class="val" x-text="$store.sg.tempo"></span>
+          </label>
+        </div>
+
+        <div class="panel lights" role="group" aria-label="Lights">
+          <span aria-hidden="true" title="Dusk">🌆</span>
+          <input type="range" min="0" max="100" :value="$store.sg.lights"
+            @input="$store.sg.setLights($event.target.value)" aria-label="Dusk to night" />
+          <span aria-hidden="true" title="Night">🌙</span>
+        </div>
+
+        <div class="panel actions">
+          <button class="btn btn-icon" @click="$store.sg.undo()" :disabled="!$store.sg.canUndo" aria-label="Undo" title="Undo (Ctrl+Z)">↶</button>
+          <button class="btn btn-icon" @click="$store.sg.redo()" :disabled="!$store.sg.canRedo" aria-label="Redo" title="Redo (Ctrl+Y)">↷</button>
+          <button class="btn" @click="$store.sg.openPicker()" title="Choose your gardener">
+            <span class="swatch" :style="`--c:${$store.sg.currentGardener?.glow}`"></span>
+            <span class="hide-sm">Gardener</span>
+          </button>
+          <button class="btn btn-accent" @click="$store.sg.openShare()">Save &amp; Share</button>
+          <button class="btn btn-icon" @click="$store.sg.askHazel()" aria-label="Ask Hazel" title="Ask Hazel">🦉</button>
+          <button class="btn btn-icon" @click="$store.sg.settingsOpen = !$store.sg.settingsOpen" aria-label="Settings" title="Settings">⚙</button>
+        </div>
+      </header>
+
+      <!-- Seed tray -->
+      <nav class="tray" x-show="!$store.sg.loading && !$store.sg.pickerOpen" x-cloak aria-label="Seed tray">
+        <div class="tray-tools">
+          <button class="tool" :class="{ sel: $store.sg.tool === 'move' }" @click="$store.sg.selectTool('move')" title="Move a plant (M)">
+            <span class="tool-icon">✋</span><span class="tool-lbl">Move</span>
+          </button>
+          <button class="tool" :class="{ sel: $store.sg.tool === 'prune' }" @click="$store.sg.selectTool('prune')" title="Prune a plant (X)">
+            <span class="tool-icon">✂</span><span class="tool-lbl">Prune</span>
+          </button>
+        </div>
+        <template x-for="fam in $store.sg.families" :key="fam.id">
+          <div class="family" :style="`--c:${fam.color}`">
+            <div class="family-head">
+              <span class="family-key" x-text="fam.key"></span>
+              <span class="family-name" x-text="fam.label"></span>
+              <span class="family-sound" x-text="fam.sound"></span>
+            </div>
+            <div class="seeds">
+              <template x-for="p in $store.sg.seedsOf(fam.id)" :key="p.id">
+                <button class="seed" :class="{ sel: $store.sg.tool === 'plant' && $store.sg.seed === p.id }"
+                  @click="$store.sg.selectSeed(p.id)" :title="p.name" :aria-label="`${p.name} (${fam.sound})`">
+                  <img :src="$store.sg.thumbs[p.id]" alt="" x-show="$store.sg.thumbs[p.id]" />
+                </button>
+              </template>
+            </div>
+          </div>
+        </template>
+      </nav>
+
+      <!-- Hazel's speech bubble -->
+      <div id="bubble" class="bubble" x-show="$store.sg.bubble" x-cloak x-transition.scale.origin.bottom.left
+        role="status" aria-live="polite">
+        <template x-if="$store.sg.bubble">
+          <div>
+            <div class="bubble-head">
+              <span class="owl" aria-hidden="true">🦉</span>
+              <span class="who">Hazel</span>
+              <span class="dots" x-show="$store.sg.bubble.kind === 'tour'">
+                <template x-for="i in $store.sg.bubble.total || 0">
+                  <i :class="{ on: i - 1 <= $store.sg.bubble.index }"></i>
+                </template>
+              </span>
+            </div>
+            <p x-text="$store.sg.bubble.text"></p>
+            <p class="more" x-show="$store.sg.bubble.expanded" x-text="$store.sg.bubble.more"></p>
+            <div class="bubble-btns" x-show="$store.sg.bubble.kind !== 'menu'">
+              <button class="btn btn-small btn-accent" @click="$store.sg.gotIt()">Got it</button>
+              <button class="btn btn-small" x-show="$store.sg.bubble.more && !$store.sg.bubble.expanded" @click="$store.sg.tellMore()">Tell me more</button>
+              <button class="link" x-show="$store.sg.bubble.kind === 'tour'" @click="$store.sg.skipTour()">Skip tour</button>
+            </div>
+            <div class="bubble-btns" x-show="$store.sg.bubble.kind === 'menu'">
+              <button class="btn btn-small btn-accent" @click="$store.sg.replayTour()">Replay the tour</button>
+              <button class="btn btn-small" @click="$store.sg.musicTip()">Music tip</button>
+              <button class="btn btn-small" @click="$store.sg.setHushed(true)">Hush, Hazel</button>
+              <button class="link" @click="$store.sg.closeBubble()">Close</button>
+            </div>
+          </div>
+        </template>
+      </div>
+
+      <!-- Settings -->
+      <aside class="settings panel" x-show="$store.sg.settingsOpen && !$store.sg.pickerOpen" x-cloak x-transition
+        @keydown.escape.window="$store.sg.settingsOpen = false" aria-label="Settings">
+        <div class="settings-head">
+          <h2>Settings</h2>
+          <button class="btn btn-icon btn-small" @click="$store.sg.settingsOpen = false" aria-label="Close settings">✕</button>
+        </div>
+        <label class="row">Volume
+          <input type="range" min="0" max="100" :value="$store.sg.volume" @input="$store.sg.setVolume($event.target.value)" />
+        </label>
+        <label class="row">Nature sounds
+          <input type="range" min="0" max="100" :value="$store.sg.nature" @input="$store.sg.setNature($event.target.value)" />
+        </label>
+        <label class="row check"><input type="checkbox" :checked="$store.sg.stepSounds" @change="$store.sg.setStepSounds($event.target.checked)" /> Gardener step sounds</label>
+        <label class="row check"><input type="checkbox" :checked="$store.sg.calm" @change="$store.sg.setCalm($event.target.checked)" /> Calm mode (less glow and bounce)</label>
+        <label class="row check"><input type="checkbox" :checked="$store.sg.hushed" @change="$store.sg.setHushed($event.target.checked)" /> Hush, Hazel</label>
+        <label class="row check"><input type="checkbox" :checked="$store.sg.showFps" @change="$store.sg.setShowFps($event.target.checked)" /> Show FPS</label>
+        <div class="row btns">
+          <button class="btn btn-small" @click="$store.sg.replayTour(); $store.sg.settingsOpen = false">Replay Hazel's tour</button>
+          <button class="btn btn-small" @click="$store.sg.keyboardHelp = !$store.sg.keyboardHelp">Keyboard keys</button>
+          <button class="btn btn-small btn-danger" @click="$store.sg.clearGarden()">Clear garden</button>
+          <button class="btn btn-small" x-show="$store.sg.hasBackup" @click="$store.sg.restoreBackup()">Bring back my own garden</button>
+        </div>
+        <dl class="keys" x-show="$store.sg.keyboardHelp">
+          <dt>Arrows</dt><dd>Move the cursor</dd>
+          <dt>Space</dt><dd>Plant / pick up / prune</dd>
+          <dt>Delete</dt><dd>Prune</dd>
+          <dt>1–5</dt><dd>Pick a seed family</dd>
+          <dt>M / X</dt><dd>Move / Prune tool</dd>
+          <dt>P</dt><dd>Play / pause</dd>
+          <dt>Ctrl+Z / Y</dt><dd>Undo / redo</dd>
+        </dl>
+        <p class="credits">3D models by Kenney (kenney.nl, CC0). Made by Inventorium Labs.</p>
+      </aside>
+
+      <!-- Share -->
+      <div class="modal-back" x-show="$store.sg.shareOpen" x-cloak x-transition.opacity @click.self="$store.sg.shareOpen = false"
+        @keydown.escape.window="$store.sg.shareOpen = false">
+        <div class="modal panel" role="dialog" aria-modal="true" aria-labelledby="share-title">
+          <div class="settings-head">
+            <h2 id="share-title">Save &amp; Share</h2>
+            <button class="btn btn-icon btn-small" @click="$store.sg.shareOpen = false" aria-label="Close">✕</button>
+          </div>
+          <label class="row">Garden title
+            <span class="title-row">
+              <input type="text" maxlength="40" x-model="$store.sg.title" @change="$store.sg.updateTitle()" />
+              <button class="btn btn-small" @click="$store.sg.funTitle()" title="Pick a fun title">🎲</button>
+            </span>
+          </label>
+          <p class="maker">Made by <strong x-text="$store.sg.maker"></strong> with
+            <strong x-text="$store.sg.currentGardener?.name"></strong></p>
+          <label class="row">Link to your garden
+            <input id="share-link" type="text" readonly :value="$store.sg.shareLink" @focus="$event.target.select()" />
+          </label>
+          <div class="row btns">
+            <button class="btn btn-accent" @click="$store.sg.copyLink()" x-text="$store.sg.copied ? 'Copied! ✓' : 'Copy link'"></button>
+          </div>
+          <p class="note">Your garden saves itself in this browser too. Share codes, QR codes and song downloads are coming soon.</p>
+        </div>
+      </div>
+
+      <!-- Gardener picker -->
+      <div class="picker" x-show="$store.sg.pickerOpen" x-cloak x-transition.opacity>
+        <h2 class="picker-title">Pick your gardener</h2>
+        <button class="btn btn-icon picker-close" @click="$store.sg.closePicker()" aria-label="Close">✕</button>
+        <div class="picker-card panel" :style="`--c:${$store.sg.pickerGardener.glow}`">
+          <button class="btn btn-icon btn-big" @click="$store.sg.pickerPrev()" aria-label="Previous gardener">◀</button>
+          <div class="picker-info">
+            <h3 x-text="$store.sg.pickerGardener.name"></h3>
+            <p class="personality" x-text="$store.sg.pickerGardener.personality"></p>
+            <p class="meta"><span class="swatch"></span> <span x-text="$store.sg.pickerGardener.propLabel"></span>
+              · <button class="link" @click="$store.sg.previewStep()">hear step ♪</button></p>
+            <p class="hazel-says">🦉 <span x-text="$store.sg.pickerGardener.intro"></span></p>
+            <button class="btn btn-accent btn-choose" @click="$store.sg.choose()">Choose <span x-text="$store.sg.pickerGardener.name.split(' ')[0]"></span></button>
+          </div>
+          <button class="btn btn-icon btn-big" @click="$store.sg.pickerNext()" aria-label="Next gardener">▶</button>
+        </div>
+      </div>
+
+      <div class="toast" x-show="$store.sg.toastText" x-cloak x-transition x-text="$store.sg.toastText" role="status"></div>
+      <div class="fps" x-show="$store.sg.showFps" x-cloak x-text="`${$store.sg.fps} fps`"></div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
