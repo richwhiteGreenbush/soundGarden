@@ -3,3 +3,5 @@ vendor/
 db/*.sqlite
 db/*.sqlite-wal
 db/*.sqlite-shm
+# server-only settings written by tools/deploy-ftp.sh
+config.local.php

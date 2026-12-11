@@ -16,6 +16,14 @@ use SoundGarden\ShareCode;
 
 require __DIR__ . '/vendor/autoload.php';
 
+// Server-only settings (SOUNDGARDEN_SALT etc.) can live in config.local.php, which git ignores and the
+// deploy script writes: shared hosts don't reliably pass Apache SetEnv through a rewrite to PHP.
+if (is_file(__DIR__ . '/config.local.php')) {
+    foreach ((array) require __DIR__ . '/config.local.php' as $key => $value) {
+        if (getenv($key) === false) putenv("$key=$value");
+    }
+}
+
 $app = AppFactory::create();
 // Works both at the web root (php -S) and in a sub-folder such as /soundgarden/api
 $base = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '')), '/');

@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "api": "php -S localhost:8080 -t api api/index.php",
     "db:init": "php api/bin/init-db.php",
-    "songs": "node tools/songs/compose.mjs && php api/bin/init-db.php"
+    "songs": "node tools/songs/compose.mjs && php api/bin/init-db.php",
+    "deploy": "bash tools/deploy-ftp.sh"
   },
   "dependencies": {
     "alpinejs": "^3.17.6",

@@ -2,11 +2,14 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { PALETTE, DARK, GRID, PATH_Z, tileCenter } from '../config.js';
+import { PALETTE, DARK, GRID, PATH_Z, WIDEN, widenX, tileCenter } from '../config.js';
 import { makeToon, makeNeon, outlineGeometry, makeOutlineMaterial, addOutline } from './toon.js';
 import { loadGLB, natureURL, extractParts, normalizeParts } from './assets.js';
 
-const A = 13.4, B = 8.8, N = 2.6;
+// A (half-width) grows with the grid so the margin around it stays the same.
+const A = 13.4 + WIDEN, B = 8.8, N = 2.6;
+// Half-width of the flat area under the grid (8.6 for the original 16-step grid).
+const FLAT_X = 8.6 + WIDEN;
 const MOON_DIR = new THREE.Vector3(-0.32, -0.3, -1).normalize();
 
 // Deterministic pseudo-random so the island looks the same every load.
@@ -41,7 +44,7 @@ function buildIslandMeshes() {
     if (f >= 1.03) return -0.32;
     if (f >= 1.0) return -0.04;
     // small bumps away from the grid
-    const gx = Math.max(0, Math.abs(x) - 8.6), gz = Math.max(0, Math.abs(z - GRID.zCenter) - 4.9);
+    const gx = Math.max(0, Math.abs(x) - FLAT_X), gz = Math.max(0, Math.abs(z - GRID.zCenter) - 4.9);
     const away = Math.min(1, Math.hypot(gx, gz) / 2.5);
     return away * 0.22 * (0.5 + 0.5 * Math.sin(x * 0.9 + 1.3) * Math.cos(z * 1.1 + 0.4));
   };
@@ -206,7 +209,8 @@ async function buildDecor() {
     await Promise.all(names.map(async (n) => [n, (await loadGLB(natureURL(n))).scene]))
   );
   const m4 = new THREE.Matrix4();
-  for (const [name, x, z, rot, h] of DECOR) {
+  for (const [name, x0, z, rot, h] of DECOR) {
+    const x = widenX(x0);
     const parts = extractParts(models[name]);
     normalizeParts(parts, h, h * 1.6);
     m4.compose(
@@ -235,7 +239,7 @@ async function buildDecor() {
 
 // Height of the island top at (x, z) (matches ringY bumps closely enough for placing decor).
 export function groundY(x, z) {
-  const gx = Math.max(0, Math.abs(x) - 8.6), gz = Math.max(0, Math.abs(z - GRID.zCenter) - 4.9);
+  const gx = Math.max(0, Math.abs(x) - FLAT_X), gz = Math.max(0, Math.abs(z - GRID.zCenter) - 4.9);
   const away = Math.min(1, Math.hypot(gx, gz) / 2.5);
   return away * 0.22 * (0.5 + 0.5 * Math.sin(x * 0.9 + 1.3) * Math.cos(z * 1.1 + 0.4));
 }
@@ -253,8 +257,8 @@ async function buildGrassTufts() {
     const x = (hash(tries * 3.1) - 0.5) * 2 * A, z = (hash(tries * 7.7) - 0.5) * 2 * B;
     if (!insideIsland(x, z, 0.6)) continue;
     // keep clear of grid, path and Hazel's perch
-    if (Math.abs(x) < 8.7 && z > GRID.zCenter - 4.7 && z < PATH_Z + 0.8) continue;
-    if (Math.hypot(x + 8.9, z - 5.7) < 1.4) continue;
+    if (Math.abs(x) < 8.7 + WIDEN && z > GRID.zCenter - 4.7 && z < PATH_Z + 0.8) continue;
+    if (Math.hypot(x - widenX(-8.9), z - 5.7) < 1.4) continue;
     q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), hash(tries) * 6.28);
     const sc = 0.7 + hash(tries * 1.3) * 0.8;
     s.set(sc, sc, sc);

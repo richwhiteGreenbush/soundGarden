@@ -3,7 +3,9 @@
 //   public/songs/curated.json    (static copy so the front page and ?s=code work without PHP)
 // Run: node tools/songs/compose.mjs
 //
-// Grid reminder: 16 steps of 8th notes (beats on even steps). Rows (C major pentatonic from C4):
+// Grid reminder: GRID.steps (22) steps of 8th notes (beats on even steps). Songs are written as two 8-step bars
+// (steps 0–15); build() fills the steps after 15 by repeating the second bar from its start (16 ← 8, 17 ← 9, …),
+// so drum patterns keep their beat and the loop has no silent gap. Rows (C major pentatonic from C4):
 //   0 C4 · 1 D4 · 2 E4 · 3 G4 · 4 A4 · 5 C5 · 6 D5 · 7 E5
 // Mushrooms: rows 0–1 kick, 2–3 snare, 4–5 wood block, 6 hi-hat, 7 open hat.
 // Trees (bass) only in rows 0–3. Ferns play a chord built on their row.
@@ -141,12 +143,25 @@ const SONGS = [
   },
 ];
 
+const WRITTEN = 16; // steps each song is written for
+
+/** Fill steps WRITTEN.. with the second bar again (step 16 plays what step 8 did, and so on). */
+function extend(notes) {
+  const out = [...notes];
+  for (let s = WRITTEN; s < GRID.steps; s++) {
+    const src = 8 + ((s - WRITTEN) % 8);
+    for (const [step, row] of notes) if (step === src) out.push([s, row]);
+  }
+  return out;
+}
+
 function build(song, index) {
   const tiles = new Map();
   for (const p of song.parts) {
     const t = PLANT_BY_ID[p.type];
     if (!t) throw new Error(`${song.title}: unknown plant ${p.type}`);
-    for (const [step, row] of p.notes) {
+    if (p.notes.some(([step]) => step >= WRITTEN)) throw new Error(`${song.title}: write songs in steps 0–${WRITTEN - 1}`);
+    for (const [step, row] of extend(p.notes)) {
       if (step < 0 || step >= GRID.steps || row < 0 || row >= GRID.rows) throw new Error(`${song.title}: ${p.type} off grid at ${step},${row}`);
       const max = FAMILIES[t.family].maxRow;
       if (max != null && row > max) throw new Error(`${song.title}: ${p.type} (${t.family}) not allowed in row ${row}`);
@@ -185,7 +200,7 @@ function build(song, index) {
     gardener: song.gardener,
     tempo: song.tempo,
     scale: 'major_pentatonic',
-    length_beats: 8,
+    length_beats: GRID.steps / 2,
     tags: song.tags,
     plant_mix: mix,
     has_drums: mix.mushroom > 0,

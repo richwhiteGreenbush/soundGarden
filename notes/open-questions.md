@@ -1,7 +1,7 @@
 # Open questions
 
 From the plan (§12):
-- Grid size: is 16×8 right, or should younger kids get 8×5? (The code reads `GRID` from `config.js`; a smaller mode is mostly a config + camera change.)
+- Grid size: now 22×8 (was 16×8). Should younger kids get 8×5? (The 10 curated songs are written in 16 steps and `compose.mjs` fills steps 16–21 by repeating bar 2.) (The code reads `GRID` from `config.js`; a smaller mode is mostly a config + camera change.)
 - Happy with the Kenney model picked for each of the 10 gardeners? (See [[gardeners]].)
 - Which Kokoro voice for Hazel? (Later phase.)
 - Standalone playground, or a world type inside Edusim?

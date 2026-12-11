@@ -129,6 +129,7 @@ export function createStore(app) {
       this.seed = id;
       this.tool = 'plant';
       app.toolChanged();
+      app.seedPicked(id);
     },
     selectTool(tool) {
       this.tool = tool;

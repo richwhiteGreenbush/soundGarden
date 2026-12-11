@@ -1,12 +1,12 @@
 // Hazel the Owl, the garden tutor. A small low-poly owl built from primitives, perched on a Kenney signpost
 // at the front-left edge of the island. Blinks, tilts her head, ruffles her wings, and hops when she has a tip.
 import * as THREE from 'three';
-import { PALETTE } from '../config.js';
+import { PALETTE, widenX } from '../config.js';
 import { makeToon, makeNeon, addOutline, mergeByMaterial } from './toon.js';
 import { loadGLB, natureURL, extractParts, normalizeParts } from './assets.js';
 import { groundY } from './island.js';
 
-const PERCH = new THREE.Vector3(-8.9, 0, 5.7);
+const PERCH = new THREE.Vector3(widenX(-8.9), 0, 5.7);
 
 export class Hazel {
   constructor(parent) {

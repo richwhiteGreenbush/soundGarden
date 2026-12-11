@@ -2,7 +2,7 @@
 
 *An Inventorium Labs digital playground: plant a garden, grow a song.*
 
-Kids build a garden on a floating cartoon island at twilight. The island is a 16×8 grid; a little gardener hops
+Kids build a garden on a floating cartoon island at twilight. The island is a 22×8 grid; a little gardener hops
 along the front of it like a playhead, and every plant in the column it lands on plays. Flowers chime, mushrooms
 are drums, trees play bass, ferns hum chords and crystals sparkle. Higher rows play higher notes, always in a
 major pentatonic scale, so every garden sounds good.
@@ -17,7 +17,9 @@ npm run build      # static files in dist/
 ```
 
 Two pages: **`index.html`** is the Inventorium Labs–style front page, **`play.html`** is the playground.
-Upload the contents of `dist/` plus the `api/` folder (for the Sound Library). Without PHP everything still works:
+Upload the contents of `dist/` plus the `api/` folder (for the Sound Library). The live site is
+<https://inventoriumlabs.com/soundgarden/>: `npm run deploy` builds, uploads over encrypted FTP and checks it
+(setup and safety notes at the top of `tools/deploy-ftp.sh`; the live database is never overwritten). Without PHP everything still works:
 the front page and `play.html?s=<code>` fall back to the static `songs/curated.json`.
 
 ### Handy URL flags

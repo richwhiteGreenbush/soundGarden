@@ -11,14 +11,15 @@ lil-gui (lazy loaded via `?dev` or the backtick key), CLAUDE.md and this vault. 
 ### M1 Island and look ✅
 - Toon material factory (`scene/toon.js`): 3-step gradient map, soft-neon materials, fresnel rim glow,
   inverted-hull outlines with smoothed normals (no cracks on low-poly edges), `mergeByMaterial` to save draw calls.
-- Procedural floating island (superellipse top, flat-shaded rocky underside), soil bed, 16 stepping stones.
+- Procedural floating island (superellipse top, flat-shaded rocky underside), soil bed, one stepping stone per column (22).
 - Twilight sky: gradient dome, big striped synthwave moon, twinkling stars, dark clouds with pink rims.
 - Kenney Nature Kit decor around the edges, merged into ~7 meshes. 90 instanced grass tufts.
 - Glowing grid floor shader: dark tiles, soft neon lines, row tints, bar lines every 4 steps.
 - Post: half-res mipmap bloom with a luminance threshold (only neon glows), vignette, neutral tone mapping.
 
 ### M2 The beat ✅
-- Tone.js transport, 16 steps of 8th notes (2 bars of 4/4), tempo slider 70–140 (default 96).
+- Tone.js transport, 22 steps of 8th notes (11 beats: five bars of 4/4 plus a half bar; bar lines every 4 steps),
+  tempo slider 70–140 (default 96). Was 16 steps until 2026-12-10.
 - Gardener hops one column per step along a path in front of the grid and lands exactly on the beat
   (position comes from the transport clock every frame). Big leap back to the start at the loop.
 - The grid column lights up like a dance floor; the stepping stone glows on landing.
@@ -26,7 +27,8 @@ lil-gui (lazy loaded via `?dev` or the backtick key), CLAUDE.md and this vault. 
 ### M3 Plants ✅
 - 5 families × 3 plants = 15 types (`config.js`). 12 from the Nature Kit, 3 procedural crystal clusters.
 - Instanced rendering: each plant type is a fixed set of InstancedMeshes (+ outline hulls sharing the instance matrix).
-- Seed tray (Alpine) with live 3D thumbnails, Move and Prune tools, swap by planting over a plant.
+- Seed tray (Alpine) with live 3D thumbnails; picking a seed (click or keys 1–5) plays a taste of its sound on G
+  (`AudioEngine.sample`); within a family the biggest plant plays an octave lower and the smallest an octave higher, Move and Prune tools, swap by planting over a plant.
 - Trees are bass: bottom 4 rows only (rule enforced with a friendly toast and a Hazel hint).
 - Scale lock: major pentatonic from C4. Row labels show note name + a shape per row.
 - Gardener picker: 10 Kenney Mini Characters on glowing pedestals, arrows/swipe/click, celebrate, drop onto the island.

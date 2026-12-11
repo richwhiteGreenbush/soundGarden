@@ -1,8 +1,12 @@
-// Tone.js audio engine: transport (tempo + 16-step loop), one instrument per plant family, effects,
+// Tone.js audio engine: transport (tempo + step loop, GRID.steps long), one instrument per plant family, effects,
 // UI sound effects, gardener step sounds, and an optional quiet nature layer. Synths only: no samples to download.
 import * as Tone from 'tone';
 import { GRID, PLANT_BY_ID } from '../config.js';
 import { rowToMidi, midiToFreq } from './scales.js';
+
+// Hi-hat high-pass cutoff by mushroom size (biggest, middle, smallest): darker to brighter.
+const HAT_CUTOFF = [4500, 7500, 11000];
+const SNARE_CUTOFF = [1100, 1800, 2800];
 
 const dbFromLevel = (v) => (v <= 0.001 ? -Infinity : 20 * Math.log10(v));
 
@@ -108,7 +112,7 @@ export class AudioEngine {
       pitchDecay: 0.035, octaves: 6,
       envelope: { attack: 0.001, decay: 0.38, sustain: 0, release: 0.1 }, volume: -6,
     }).connect(this.master);
-    const snareFilter = new Tone.Filter(1800, 'highpass').connect(this.master);
+    const snareFilter = (this.snareFilter = new Tone.Filter(1800, 'highpass').connect(this.master));
     this.snare = new Tone.NoiseSynth({
       noise: { type: 'white' }, envelope: { attack: 0.001, decay: 0.15, sustain: 0 }, volume: -9,
     }).connect(snareFilter);
@@ -120,7 +124,7 @@ export class AudioEngine {
       envelope: { attack: 0.001, decay: 0.07, sustain: 0, release: 0.05 }, volume: -7,
     }).connect(this.master);
     // Hi-hat: filtered noise (MetalSynth runs six oscillators all the time, far too heavy for Chromebooks)
-    const hatFilter = new Tone.Filter(7500, 'highpass').connect(this.master);
+    const hatFilter = (this.hatFilter = new Tone.Filter(7500, 'highpass').connect(this.master));
     this.hat = new Tone.NoiseSynth({
       noise: { type: 'white' }, envelope: { attack: 0.001, decay: 0.05, sustain: 0, release: 0.02 }, volume: -13,
     }).connect(hatFilter);
@@ -181,6 +185,16 @@ export class AudioEngine {
     return rowToMidi(row, this.scale, this.root);
   }
 
+  /**
+   * Semitones to shift a plant by its size (config `octave`: -1 biggest, 0 middle, +1 smallest).
+   * Trees are already bass: an octave under that is below what Chromebook speakers can play,
+   * so the biggest tree keeps the normal bass and the smaller two step up an octave each.
+   */
+  octaveShift(type) {
+    const o = type?.octave ?? 0;
+    return (type?.family === 'tree' ? o + 1 : o) * 12;
+  }
+
   /** Play one plant at an audio time. Growth stage adds layers. */
   playPlant(plant, time, vel = 1, drumHits) {
     const type = PLANT_BY_ID[plant.type];
@@ -188,9 +202,10 @@ export class AudioEngine {
     const sd = this.stepDur;
     const stage = plant.stage ?? 1;
     const row = plant.row;
+    const o = this.octaveShift(type);
     switch (type.family) {
       case 'flower': {
-        const n = this.midi(row);
+        const n = this.midi(row) + o;
         this.bell.triggerAttackRelease(midiToFreq(n), sd * 1.5, time, 0.85 * vel);
         if (stage >= 2) this.bell.triggerAttackRelease(midiToFreq(n + 12), sd, time, 0.22 * vel);
         if (stage >= 3) this.bell.triggerAttackRelease(midiToFreq(n), sd, time + sd * 1.5, 0.25 * vel); // echo
@@ -199,18 +214,19 @@ export class AudioEngine {
       case 'mushroom': {
         const drum = row <= 1 ? 'kick' : row <= 3 ? 'snare' : row <= 5 ? 'wood' : 'hat';
         if (drumHits) {
-          // one hit per drum per step (keep the loudest)
+          // one hit per drum per step (keep the loudest; the biggest mushroom sets the octave)
           const key = drum + (drum === 'wood' ? row : '');
           drumHits[key] = Math.max(drumHits[key] ?? 0, vel);
           drumHits[key + ':row'] = row;
           drumHits[key + ':stage'] = Math.max(drumHits[key + ':stage'] ?? 1, stage);
+          drumHits[key + ':oct'] = Math.min(drumHits[key + ':oct'] ?? 1, type.octave ?? 0);
         } else {
-          this.drum(drum, row, time, vel, stage);
+          this.drum(drum, row, time, vel, stage, type.octave ?? 0);
         }
         break;
       }
       case 'tree': {
-        const n = this.midi(Math.min(row, 4)) - 24;
+        const n = this.midi(Math.min(row, 4)) - 24 + o;
         this.bass.triggerAttackRelease(midiToFreq(n), sd * 1.8, time, 0.8 * vel);
         if (stage >= 2) this.bass.triggerAttackRelease(midiToFreq(n + 12), sd * 0.9, time, 0.25 * vel);
         if (stage >= 3) this.bass.triggerAttackRelease(midiToFreq(n + 7), sd * 0.5, time + sd * 0.5, 0.35 * vel);
@@ -219,14 +235,14 @@ export class AudioEngine {
       case 'fern': {
         const chord = [this.midi(row) - 12, this.midi(row + 2) - 12, this.midi(row + 4) - 12];
         if (stage >= 2) chord.push(this.midi(row));
-        this.pad.triggerAttackRelease(chord.map(midiToFreq), sd * 3.5, time, 0.45 * vel);
-        if (stage >= 3) this.pluck.triggerAttackRelease(midiToFreq(this.midi(row + 4)), sd * 0.5, time + sd, 0.2 * vel);
+        this.pad.triggerAttackRelease(chord.map((n) => midiToFreq(n + o)), sd * 3.5, time, 0.45 * vel);
+        if (stage >= 3) this.pluck.triggerAttackRelease(midiToFreq(this.midi(row + 4) + o), sd * 0.5, time + sd, 0.2 * vel);
         break;
       }
       case 'crystal': {
-        const notes = [this.midi(row) + 12];
-        if (stage >= 2) notes.push(this.midi(row + 2) + 12);
-        if (stage >= 3) notes.push(this.midi(row + 4) + 12);
+        const notes = [this.midi(row) + 12 + o];
+        if (stage >= 2) notes.push(this.midi(row + 2) + 12 + o);
+        if (stage >= 3) notes.push(this.midi(row + 4) + 12 + o);
         notes.forEach((n, i) => this.pluck.triggerAttackRelease(midiToFreq(n), sd * 0.4, time + (i * sd) / 4, 0.6 * vel));
         break;
       }
@@ -238,26 +254,34 @@ export class AudioEngine {
     for (const key of Object.keys(drumHits)) {
       if (key.includes(':')) continue;
       const drum = key.startsWith('wood') ? 'wood' : key;
-      this.drum(drum, drumHits[key + ':row'], time, drumHits[key], drumHits[key + ':stage']);
+      this.drum(drum, drumHits[key + ':row'], time, drumHits[key], drumHits[key + ':stage'], drumHits[key + ':oct'] ?? 0);
     }
   }
 
-  drum(drum, row, time, vel = 1, stage = 1) {
+  /**
+   * One drum hit. octave (-1, 0, +1) is the mushroom's size. The kick and snare body are already as low as
+   * small speakers go, so only the smallest mushroom raises them; the noise parts (snare rattle, hi-hat)
+   * get a darker or brighter filter instead. Woodblock moves a full octave each way.
+   */
+  drum(drum, row, time, vel = 1, stage = 1, octave = 0) {
     const sd = this.stepDur;
+    const o = octave * 12;
     const hit = (t, v) => {
       switch (drum) {
         case 'kick':
-          this.kick.triggerAttackRelease(row === 0 ? 'C1' : 'E1', '8n', this.t('kick', t), v);
+          this.kick.triggerAttackRelease(midiToFreq((row === 0 ? 24 : 28) + Math.max(0, o)), '8n', this.t('kick', t), v); // C1 / E1
           break;
         case 'snare':
+          this.snareFilter.frequency.setValueAtTime(SNARE_CUTOFF[octave + 1] ?? 1800, t);
           this.snare.triggerAttackRelease('16n', this.t('snare', t), v * (row === 3 ? 1 : 0.75));
-          this.snareBody.triggerAttackRelease(row === 3 ? 'A2' : 'G2', '16n', this.t('snareBody', t), v * 0.8);
+          this.snareBody.triggerAttackRelease(midiToFreq((row === 3 ? 45 : 43) + Math.max(0, o)), '16n', this.t('snareBody', t), v * 0.8); // A2 / G2
           break;
         case 'wood':
-          this.wood.triggerAttackRelease(row === 4 ? 'G4' : 'D5', '32n', this.t('wood', t), v);
+          this.wood.triggerAttackRelease(midiToFreq((row === 4 ? 67 : 74) + o), '32n', this.t('wood', t), v); // G4 / D5
           break;
         case 'hat':
           this.hat.envelope.decay = row === 7 ? 0.18 : 0.05; // row 7 is an open hat
+          this.hatFilter.frequency.setValueAtTime(HAT_CUTOFF[octave + 1] ?? 7500, t);
           this.hat.triggerAttackRelease('32n', this.t('hat', t), v * 0.9);
           break;
       }
@@ -272,6 +296,37 @@ export class AudioEngine {
     if (!this.started) return;
     const time = Tone.now() + 0.03;
     this.playPlant({ ...plant, stage: 1 }, time, 0.8);
+  }
+
+  /**
+   * A taste of a seed's sound, always on G, when a seed is picked in the tray (or with keys 1–5).
+   * Each family uses its own instrument: flower bell G4, tree bass G2, crystal pluck G5,
+   * fern pad open G chord (G3 D4 G4), mushroom woodblock G4 (the one pitched drum).
+   */
+  sample(type) {
+    if (!this.started || !this.bell) return;
+    const t = Tone.now() + 0.03;
+    const sd = this.stepDur;
+    const plant = PLANT_BY_ID[type];
+    const o = this.octaveShift(plant);
+    const f = (midi) => midiToFreq(midi + o);
+    switch (plant?.family) {
+      case 'flower':
+        this.bell.triggerAttackRelease(f(67), sd * 1.5, t, 0.7); // G4
+        break;
+      case 'tree':
+        this.bass.triggerAttackRelease(f(43), sd * 1.8, t, 0.7); // G2 (octaveShift already lifts the smaller trees)
+        break;
+      case 'crystal':
+        this.pluck.triggerAttackRelease(f(79), sd * 0.4, t, 0.5); // G5
+        break;
+      case 'fern':
+        this.pad.triggerAttackRelease([55, 62, 67].map(f), sd * 3, t, 0.4); // G3 D4 G4
+        break;
+      case 'mushroom':
+        this.drum('wood', 4, t, 0.8, 1, plant.octave ?? 0); // G4 woodblock
+        break;
+    }
   }
 
   // ---- transport ----

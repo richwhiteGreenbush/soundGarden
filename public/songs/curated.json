@@ -7,16 +7,16 @@
     "gardener": "marigold_moon",
     "tempo": 84,
     "scale": "major_pentatonic",
-    "length_beats": 8,
+    "length_beats": 11,
     "tags": [
       "calm",
       "dreamy"
     ],
     "plant_mix": {
-      "tree": 2,
-      "fern": 2,
-      "flower": 6,
-      "mushroom": 2,
+      "tree": 3,
+      "fern": 3,
+      "flower": 8,
+      "mushroom": 3,
       "crystal": 2
     },
     "has_drums": true,
@@ -32,7 +32,7 @@
       "scale": "major_pentatonic",
       "root": "C4",
       "grid": {
-        "steps": 16,
+        "steps": 22,
         "rows": 8
       },
       "weather": "clear",
@@ -122,12 +122,42 @@
           "step": 15,
           "row": 5,
           "stage": 3
+        },
+        {
+          "type": "fern",
+          "step": 16,
+          "row": 0,
+          "stage": 2
+        },
+        {
+          "type": "oak",
+          "step": 16,
+          "row": 2,
+          "stage": 2
+        },
+        {
+          "type": "bluebell",
+          "step": 18,
+          "row": 7,
+          "stage": 2
+        },
+        {
+          "type": "bluebell",
+          "step": 20,
+          "row": 6,
+          "stage": 2
+        },
+        {
+          "type": "capcluster",
+          "step": 20,
+          "row": 7,
+          "stage": 1
         }
       ],
       "rules": [],
       "remixOf": null
     },
-    "link": "play.html#g=eyJ2IjoxLCJuIjoiTW9vbmxpdCBCbG9vbSIsIm0iOiJJbnZlbnRvcml1bSBMYWJzIiwiZyI6Im1hcmlnb2xkX21vb24iLCJ0Ijo4NCwibCI6MC45LCJwIjoib2FrLjAuMC4yfmZlcm4uMC4zLjJ-Ymx1ZWJlbGwuMi41LjJ-Ymx1ZWJlbGwuNC40LjJ-Y2FwY2x1c3Rlci40LjcuMX5ibHVlYmVsbC42LjMuMn5zaGFyZC43LjcuM35mZXJuLjguMC4yfm9hay44LjIuMn5ibHVlYmVsbC4xMC43LjJ-Ymx1ZWJlbGwuMTIuNi4yfmNhcGNsdXN0ZXIuMTIuNy4xfmJsdWViZWxsLjE0LjUuMn5zaGFyZC4xNS41LjMifQ"
+    "link": "play.html#g=eyJ2IjoxLCJuIjoiTW9vbmxpdCBCbG9vbSIsIm0iOiJJbnZlbnRvcml1bSBMYWJzIiwiZyI6Im1hcmlnb2xkX21vb24iLCJ0Ijo4NCwibCI6MC45LCJwIjoib2FrLjAuMC4yfmZlcm4uMC4zLjJ-Ymx1ZWJlbGwuMi41LjJ-Ymx1ZWJlbGwuNC40LjJ-Y2FwY2x1c3Rlci40LjcuMX5ibHVlYmVsbC42LjMuMn5zaGFyZC43LjcuM35mZXJuLjguMC4yfm9hay44LjIuMn5ibHVlYmVsbC4xMC43LjJ-Ymx1ZWJlbGwuMTIuNi4yfmNhcGNsdXN0ZXIuMTIuNy4xfmJsdWViZWxsLjE0LjUuMn5zaGFyZC4xNS41LjN-ZmVybi4xNi4wLjJ-b2FrLjE2LjIuMn5ibHVlYmVsbC4xOC43LjJ-Ymx1ZWJlbGwuMjAuNi4yfmNhcGNsdXN0ZXIuMjAuNy4xIn0"
   },
   {
     "share_code": "mushroom-funk-27",
@@ -137,15 +167,15 @@
     "gardener": "basil_beats",
     "tempo": 108,
     "scale": "major_pentatonic",
-    "length_beats": 8,
+    "length_beats": 11,
     "tags": [
       "funky",
       "bouncy"
     ],
     "plant_mix": {
-      "tree": 6,
-      "mushroom": 14,
-      "flower": 5,
+      "tree": 8,
+      "mushroom": 20,
+      "flower": 7,
       "crystal": 1
     },
     "has_drums": true,
@@ -161,7 +191,7 @@
       "scale": "major_pentatonic",
       "root": "C4",
       "grid": {
-        "steps": 16,
+        "steps": 22,
         "rows": 8
       },
       "weather": "clear",
@@ -323,12 +353,72 @@
           "step": 15,
           "row": 7,
           "stage": 1
+        },
+        {
+          "type": "puffcap",
+          "step": 16,
+          "row": 1,
+          "stage": 1
+        },
+        {
+          "type": "puffball",
+          "step": 16,
+          "row": 3,
+          "stage": 2
+        },
+        {
+          "type": "capcluster",
+          "step": 17,
+          "row": 6,
+          "stage": 1
+        },
+        {
+          "type": "puffcap",
+          "step": 18,
+          "row": 1,
+          "stage": 1
+        },
+        {
+          "type": "bluebell",
+          "step": 18,
+          "row": 7,
+          "stage": 1
+        },
+        {
+          "type": "puffball",
+          "step": 19,
+          "row": 3,
+          "stage": 2
+        },
+        {
+          "type": "capcluster",
+          "step": 19,
+          "row": 6,
+          "stage": 1
+        },
+        {
+          "type": "tallcap",
+          "step": 20,
+          "row": 3,
+          "stage": 1
+        },
+        {
+          "type": "bluebell",
+          "step": 21,
+          "row": 5,
+          "stage": 1
+        },
+        {
+          "type": "capcluster",
+          "step": 21,
+          "row": 6,
+          "stage": 1
         }
       ],
       "rules": [],
       "remixOf": null
     },
-    "link": "play.html#g=eyJ2IjoxLCJuIjoiTXVzaHJvb20gRnVuayIsIm0iOiJJbnZlbnRvcml1bSBMYWJzIiwiZyI6ImJhc2lsX2JlYXRzIiwidCI6MTA4LCJsIjowLjQsInAiOiJwdWZmYmFsbC4wLjAuMn5wdWZmY2FwLjAuMS4xfmNhcGNsdXN0ZXIuMS42LjF-Ymx1ZWJlbGwuMi41LjF-cHVmZmJhbGwuMy4wLjJ-cHVmZmNhcC4zLjEuMX5jYXBjbHVzdGVyLjMuNi4xfnRhbGxjYXAuNC4zLjF-Ymx1ZWJlbGwuNS40LjF-Y2FwY2x1c3Rlci41LjYuMX5wdWZmYmFsbC42LjIuMn5ibHVlYmVsbC43LjUuMX5jYXBjbHVzdGVyLjcuNi4xfnB1ZmZjYXAuOC4xLjF-cHVmZmJhbGwuOC4zLjJ-Y2FwY2x1c3Rlci45LjYuMX5wdWZmY2FwLjEwLjEuMX5ibHVlYmVsbC4xMC43LjF-cHVmZmJhbGwuMTEuMy4yfmNhcGNsdXN0ZXIuMTEuNi4xfnRhbGxjYXAuMTIuMy4xfmJsdWViZWxsLjEzLjUuMX5jYXBjbHVzdGVyLjEzLjYuMX5wdWZmYmFsbC4xNC4yLjJ-Z2VvZGUuMTQuNi4yfmNhcGNsdXN0ZXIuMTUuNy4xIn0"
+    "link": "play.html#g=eyJ2IjoxLCJuIjoiTXVzaHJvb20gRnVuayIsIm0iOiJJbnZlbnRvcml1bSBMYWJzIiwiZyI6ImJhc2lsX2JlYXRzIiwidCI6MTA4LCJsIjowLjQsInAiOiJwdWZmYmFsbC4wLjAuMn5wdWZmY2FwLjAuMS4xfmNhcGNsdXN0ZXIuMS42LjF-Ymx1ZWJlbGwuMi41LjF-cHVmZmJhbGwuMy4wLjJ-cHVmZmNhcC4zLjEuMX5jYXBjbHVzdGVyLjMuNi4xfnRhbGxjYXAuNC4zLjF-Ymx1ZWJlbGwuNS40LjF-Y2FwY2x1c3Rlci41LjYuMX5wdWZmYmFsbC42LjIuMn5ibHVlYmVsbC43LjUuMX5jYXBjbHVzdGVyLjcuNi4xfnB1ZmZjYXAuOC4xLjF-cHVmZmJhbGwuOC4zLjJ-Y2FwY2x1c3Rlci45LjYuMX5wdWZmY2FwLjEwLjEuMX5ibHVlYmVsbC4xMC43LjF-cHVmZmJhbGwuMTEuMy4yfmNhcGNsdXN0ZXIuMTEuNi4xfnRhbGxjYXAuMTIuMy4xfmJsdWViZWxsLjEzLjUuMX5jYXBjbHVzdGVyLjEzLjYuMX5wdWZmYmFsbC4xNC4yLjJ-Z2VvZGUuMTQuNi4yfmNhcGNsdXN0ZXIuMTUuNy4xfnB1ZmZjYXAuMTYuMS4xfnB1ZmZiYWxsLjE2LjMuMn5jYXBjbHVzdGVyLjE3LjYuMX5wdWZmY2FwLjE4LjEuMX5ibHVlYmVsbC4xOC43LjF-cHVmZmJhbGwuMTkuMy4yfmNhcGNsdXN0ZXIuMTkuNi4xfnRhbGxjYXAuMjAuMy4xfmJsdWViZWxsLjIxLjUuMX5jYXBjbHVzdGVyLjIxLjYuMSJ9"
   },
   {
     "share_code": "firefly-parade-35",
@@ -338,15 +428,15 @@
     "gardener": "juniper_jam",
     "tempo": 120,
     "scale": "major_pentatonic",
-    "length_beats": 8,
+    "length_beats": 11,
     "tags": [
       "happy",
       "bouncy"
     ],
     "plant_mix": {
-      "tree": 4,
-      "mushroom": 20,
-      "flower": 8,
+      "tree": 6,
+      "mushroom": 27,
+      "flower": 11,
       "crystal": 2
     },
     "has_drums": true,
@@ -362,7 +452,7 @@
       "scale": "major_pentatonic",
       "root": "C4",
       "grid": {
-        "steps": 16,
+        "steps": 22,
         "rows": 8
       },
       "weather": "clear",
@@ -572,12 +662,84 @@
           "step": 15,
           "row": 6,
           "stage": 1
+        },
+        {
+          "type": "oak",
+          "step": 16,
+          "row": 0,
+          "stage": 3
+        },
+        {
+          "type": "puffcap",
+          "step": 16,
+          "row": 1,
+          "stage": 1
+        },
+        {
+          "type": "tulip",
+          "step": 16,
+          "row": 7,
+          "stage": 2
+        },
+        {
+          "type": "capcluster",
+          "step": 17,
+          "row": 6,
+          "stage": 1
+        },
+        {
+          "type": "puffcap",
+          "step": 18,
+          "row": 1,
+          "stage": 1
+        },
+        {
+          "type": "tallcap",
+          "step": 18,
+          "row": 3,
+          "stage": 1
+        },
+        {
+          "type": "tulip",
+          "step": 19,
+          "row": 5,
+          "stage": 2
+        },
+        {
+          "type": "capcluster",
+          "step": 19,
+          "row": 6,
+          "stage": 1
+        },
+        {
+          "type": "puffcap",
+          "step": 20,
+          "row": 1,
+          "stage": 1
+        },
+        {
+          "type": "oak",
+          "step": 20,
+          "row": 2,
+          "stage": 3
+        },
+        {
+          "type": "tulip",
+          "step": 21,
+          "row": 4,
+          "stage": 2
+        },
+        {
+          "type": "capcluster",
+          "step": 21,
+          "row": 6,
+          "stage": 1
         }
       ],
       "rules": [],
       "remixOf": null
     },
-    "link": "play.html#g=eyJ2IjoxLCJuIjoiRmlyZWZseSBQYXJhZGUiLCJtIjoiSW52ZW50b3JpdW0gTGFicyIsImciOiJqdW5pcGVyX2phbSIsInQiOjEyMCwibCI6MC43NSwicCI6Im9hay4wLjAuM35wdWZmY2FwLjAuMS4xfnR1bGlwLjAuNS4yfmNhcGNsdXN0ZXIuMS42LjF-cHVmZmNhcC4yLjEuMX50YWxsY2FwLjIuMy4xfnR1bGlwLjMuNC4yfmNhcGNsdXN0ZXIuMy42LjF-cHVmZmNhcC40LjEuMX5vYWsuNC4zLjN-dHVsaXAuNS41LjJ-Y2FwY2x1c3Rlci41LjYuMX5wdWZmY2FwLjYuMS4xfnRhbGxjYXAuNi4zLjF-cHJpc20uNi43LjF-Y2FwY2x1c3Rlci43LjYuMX50dWxpcC43LjcuMn5vYWsuOC4wLjN-cHVmZmNhcC44LjEuMX50dWxpcC44LjcuMn5jYXBjbHVzdGVyLjkuNi4xfnB1ZmZjYXAuMTAuMS4xfnRhbGxjYXAuMTAuMy4xfnR1bGlwLjExLjUuMn5jYXBjbHVzdGVyLjExLjYuMX5wdWZmY2FwLjEyLjEuMX5vYWsuMTIuMi4zfnR1bGlwLjEzLjQuMn5jYXBjbHVzdGVyLjEzLjYuMX5wdWZmY2FwLjE0LjEuMX50YWxsY2FwLjE0LjMuMX5wcmlzbS4xNC43LjF-dHVsaXAuMTUuMy4yfmNhcGNsdXN0ZXIuMTUuNi4xIn0"
+    "link": "play.html#g=eyJ2IjoxLCJuIjoiRmlyZWZseSBQYXJhZGUiLCJtIjoiSW52ZW50b3JpdW0gTGFicyIsImciOiJqdW5pcGVyX2phbSIsInQiOjEyMCwibCI6MC43NSwicCI6Im9hay4wLjAuM35wdWZmY2FwLjAuMS4xfnR1bGlwLjAuNS4yfmNhcGNsdXN0ZXIuMS42LjF-cHVmZmNhcC4yLjEuMX50YWxsY2FwLjIuMy4xfnR1bGlwLjMuNC4yfmNhcGNsdXN0ZXIuMy42LjF-cHVmZmNhcC40LjEuMX5vYWsuNC4zLjN-dHVsaXAuNS41LjJ-Y2FwY2x1c3Rlci41LjYuMX5wdWZmY2FwLjYuMS4xfnRhbGxjYXAuNi4zLjF-cHJpc20uNi43LjF-Y2FwY2x1c3Rlci43LjYuMX50dWxpcC43LjcuMn5vYWsuOC4wLjN-cHVmZmNhcC44LjEuMX50dWxpcC44LjcuMn5jYXBjbHVzdGVyLjkuNi4xfnB1ZmZjYXAuMTAuMS4xfnRhbGxjYXAuMTAuMy4xfnR1bGlwLjExLjUuMn5jYXBjbHVzdGVyLjExLjYuMX5wdWZmY2FwLjEyLjEuMX5vYWsuMTIuMi4zfnR1bGlwLjEzLjQuMn5jYXBjbHVzdGVyLjEzLjYuMX5wdWZmY2FwLjE0LjEuMX50YWxsY2FwLjE0LjMuMX5wcmlzbS4xNC43LjF-dHVsaXAuMTUuMy4yfmNhcGNsdXN0ZXIuMTUuNi4xfm9hay4xNi4wLjN-cHVmZmNhcC4xNi4xLjF-dHVsaXAuMTYuNy4yfmNhcGNsdXN0ZXIuMTcuNi4xfnB1ZmZjYXAuMTguMS4xfnRhbGxjYXAuMTguMy4xfnR1bGlwLjE5LjUuMn5jYXBjbHVzdGVyLjE5LjYuMX5wdWZmY2FwLjIwLjEuMX5vYWsuMjAuMi4zfnR1bGlwLjIxLjQuMn5jYXBjbHVzdGVyLjIxLjYuMSJ9"
   },
   {
     "share_code": "sleepy-turtle-48",
@@ -587,14 +749,14 @@
     "gardener": "clover_chime",
     "tempo": 72,
     "scale": "major_pentatonic",
-    "length_beats": 8,
+    "length_beats": 11,
     "tags": [
       "calm",
       "dreamy"
     ],
     "plant_mix": {
-      "fern": 2,
-      "flower": 8,
+      "fern": 3,
+      "flower": 11,
       "crystal": 2
     },
     "has_drums": false,
@@ -610,7 +772,7 @@
       "scale": "major_pentatonic",
       "root": "C4",
       "grid": {
-        "steps": 16,
+        "steps": 22,
         "rows": 8
       },
       "weather": "clear",
@@ -688,12 +850,36 @@
           "step": 14,
           "row": 6,
           "stage": 1
+        },
+        {
+          "type": "fern",
+          "step": 16,
+          "row": 1,
+          "stage": 2
+        },
+        {
+          "type": "bluebell",
+          "step": 16,
+          "row": 2,
+          "stage": 2
+        },
+        {
+          "type": "bluebell",
+          "step": 18,
+          "row": 1,
+          "stage": 2
+        },
+        {
+          "type": "bluebell",
+          "step": 20,
+          "row": 0,
+          "stage": 2
         }
       ],
       "rules": [],
       "remixOf": null
     },
-    "link": "play.html#g=eyJ2IjoxLCJuIjoiU2xlZXB5IFR1cnRsZSBMdWxsYWJ5IiwibSI6IkludmVudG9yaXVtIExhYnMiLCJnIjoiY2xvdmVyX2NoaW1lIiwidCI6NzIsImwiOjEsInAiOiJsZWFmeS4wLjAuM35ibHVlYmVsbC4wLjQuMn5ibHVlYmVsbC4yLjMuMn5ibHVlYmVsbC40LjIuMn5ibHVlYmVsbC42LjMuMn5zaGFyZC42LjcuMX5mZXJuLjguMS4yfmJsdWViZWxsLjguMi4yfmJsdWViZWxsLjEwLjEuMn5ibHVlYmVsbC4xMi4wLjJ-Ymx1ZWJlbGwuMTQuMi4yfnNoYXJkLjE0LjYuMSJ9"
+    "link": "play.html#g=eyJ2IjoxLCJuIjoiU2xlZXB5IFR1cnRsZSBMdWxsYWJ5IiwibSI6IkludmVudG9yaXVtIExhYnMiLCJnIjoiY2xvdmVyX2NoaW1lIiwidCI6NzIsImwiOjEsInAiOiJsZWFmeS4wLjAuM35ibHVlYmVsbC4wLjQuMn5ibHVlYmVsbC4yLjMuMn5ibHVlYmVsbC40LjIuMn5ibHVlYmVsbC42LjMuMn5zaGFyZC42LjcuMX5mZXJuLjguMS4yfmJsdWViZWxsLjguMi4yfmJsdWViZWxsLjEwLjEuMn5ibHVlYmVsbC4xMi4wLjJ-Ymx1ZWJlbGwuMTQuMi4yfnNoYXJkLjE0LjYuMX5mZXJuLjE2LjEuMn5ibHVlYmVsbC4xNi4yLjJ-Ymx1ZWJlbGwuMTguMS4yfmJsdWViZWxsLjIwLjAuMiJ9"
   },
   {
     "share_code": "crystal-cave-52",
@@ -703,16 +889,16 @@
     "gardener": "fern_funk",
     "tempo": 90,
     "scale": "major_pentatonic",
-    "length_beats": 8,
+    "length_beats": 11,
     "tags": [
       "spooky",
       "dreamy"
     ],
     "plant_mix": {
-      "tree": 4,
-      "crystal": 4,
-      "mushroom": 6,
-      "fern": 1
+      "tree": 6,
+      "crystal": 6,
+      "mushroom": 8,
+      "fern": 2
     },
     "has_drums": true,
     "has_melody": true,
@@ -727,7 +913,7 @@
       "scale": "major_pentatonic",
       "root": "C4",
       "grid": {
-        "steps": 16,
+        "steps": 22,
         "rows": 8
       },
       "weather": "clear",
@@ -823,12 +1009,54 @@
           "step": 15,
           "row": 4,
           "stage": 1
+        },
+        {
+          "type": "spire",
+          "step": 16,
+          "row": 2,
+          "stage": 2
+        },
+        {
+          "type": "bamboo",
+          "step": 16,
+          "row": 3,
+          "stage": 2
+        },
+        {
+          "type": "prism",
+          "step": 16,
+          "row": 6,
+          "stage": 3
+        },
+        {
+          "type": "capcluster",
+          "step": 18,
+          "row": 6,
+          "stage": 1
+        },
+        {
+          "type": "puffcap",
+          "step": 19,
+          "row": 5,
+          "stage": 1
+        },
+        {
+          "type": "prism",
+          "step": 20,
+          "row": 4,
+          "stage": 3
+        },
+        {
+          "type": "spire",
+          "step": 21,
+          "row": 1,
+          "stage": 2
         }
       ],
       "rules": [],
       "remixOf": null
     },
-    "link": "play.html#g=eyJ2IjoxLCJuIjoiQ3J5c3RhbCBDYXZlIiwibSI6IkludmVudG9yaXVtIExhYnMiLCJnIjoiZmVybl9mdW5rIiwidCI6OTAsImwiOjAuODUsInAiOiJzcGlyZS4wLjAuMn5wcmlzbS4wLjUuM35jYXBjbHVzdGVyLjIuNi4xfnB1ZmZjYXAuMy41LjF-cHJpc20uNC43LjN-c3BpcmUuNS4wLjJ-cHVmZmNhcC43LjQuMX5zcGlyZS44LjIuMn5iYW1ib28uOC4zLjJ-cHJpc20uOC42LjN-Y2FwY2x1c3Rlci4xMC42LjF-cHVmZmNhcC4xMS41LjF-cHJpc20uMTIuNC4zfnNwaXJlLjEzLjEuMn5wdWZmY2FwLjE1LjQuMSJ9"
+    "link": "play.html#g=eyJ2IjoxLCJuIjoiQ3J5c3RhbCBDYXZlIiwibSI6IkludmVudG9yaXVtIExhYnMiLCJnIjoiZmVybl9mdW5rIiwidCI6OTAsImwiOjAuODUsInAiOiJzcGlyZS4wLjAuMn5wcmlzbS4wLjUuM35jYXBjbHVzdGVyLjIuNi4xfnB1ZmZjYXAuMy41LjF-cHJpc20uNC43LjN-c3BpcmUuNS4wLjJ-cHVmZmNhcC43LjQuMX5zcGlyZS44LjIuMn5iYW1ib28uOC4zLjJ-cHJpc20uOC42LjN-Y2FwY2x1c3Rlci4xMC42LjF-cHVmZmNhcC4xMS41LjF-cHJpc20uMTIuNC4zfnNwaXJlLjEzLjEuMn5wdWZmY2FwLjE1LjQuMX5zcGlyZS4xNi4yLjJ-YmFtYm9vLjE2LjMuMn5wcmlzbS4xNi42LjN-Y2FwY2x1c3Rlci4xOC42LjF-cHVmZmNhcC4xOS41LjF-cHJpc20uMjAuNC4zfnNwaXJlLjIxLjEuMiJ9"
   },
   {
     "share_code": "rocket-radish-63",
@@ -838,16 +1066,16 @@
     "gardener": "rocket_radish",
     "tempo": 138,
     "scale": "major_pentatonic",
-    "length_beats": 8,
+    "length_beats": 11,
     "tags": [
       "bouncy",
       "happy"
     ],
     "plant_mix": {
-      "tree": 6,
-      "mushroom": 16,
-      "flower": 4,
-      "crystal": 2
+      "tree": 8,
+      "mushroom": 23,
+      "flower": 6,
+      "crystal": 3
     },
     "has_drums": true,
     "has_melody": true,
@@ -862,7 +1090,7 @@
       "scale": "major_pentatonic",
       "root": "C4",
       "grid": {
-        "steps": 16,
+        "steps": 22,
         "rows": 8
       },
       "weather": "clear",
@@ -1036,12 +1264,84 @@
           "step": 15,
           "row": 6,
           "stage": 1
+        },
+        {
+          "type": "puffcap",
+          "step": 16,
+          "row": 1,
+          "stage": 1
+        },
+        {
+          "type": "oak",
+          "step": 16,
+          "row": 3,
+          "stage": 2
+        },
+        {
+          "type": "sunpetal",
+          "step": 17,
+          "row": 5,
+          "stage": 1
+        },
+        {
+          "type": "capcluster",
+          "step": 17,
+          "row": 6,
+          "stage": 1
+        },
+        {
+          "type": "puffcap",
+          "step": 18,
+          "row": 1,
+          "stage": 1
+        },
+        {
+          "type": "geode",
+          "step": 18,
+          "row": 6,
+          "stage": 3
+        },
+        {
+          "type": "oak",
+          "step": 19,
+          "row": 3,
+          "stage": 2
+        },
+        {
+          "type": "capcluster",
+          "step": 19,
+          "row": 6,
+          "stage": 1
+        },
+        {
+          "type": "puffcap",
+          "step": 20,
+          "row": 1,
+          "stage": 1
+        },
+        {
+          "type": "tallcap",
+          "step": 20,
+          "row": 3,
+          "stage": 1
+        },
+        {
+          "type": "sunpetal",
+          "step": 21,
+          "row": 4,
+          "stage": 1
+        },
+        {
+          "type": "capcluster",
+          "step": 21,
+          "row": 6,
+          "stage": 1
         }
       ],
       "rules": [],
       "remixOf": null
     },
-    "link": "play.html#g=eyJ2IjoxLCJuIjoiUm9ja2V0IFJhZGlzaCBSYWNlIiwibSI6IkludmVudG9yaXVtIExhYnMiLCJnIjoicm9ja2V0X3JhZGlzaCIsInQiOjEzOCwibCI6MC4zLCJwIjoib2FrLjAuMC4yfnB1ZmZjYXAuMC4xLjF-c3VucGV0YWwuMS41LjF-Y2FwY2x1c3Rlci4xLjYuMX5nZW9kZS4yLjUuM35vYWsuMy4wLjJ-Y2FwY2x1c3Rlci4zLjYuMX5wdWZmY2FwLjQuMS4xfnRhbGxjYXAuNC4zLjF-Y2FwY2x1c3Rlci41LjYuMX5zdW5wZXRhbC41LjcuMX5vYWsuNi4yLjJ-Y2FwY2x1c3Rlci43LjYuMX5wdWZmY2FwLjguMS4xfm9hay44LjMuMn5zdW5wZXRhbC45LjUuMX5jYXBjbHVzdGVyLjkuNi4xfnB1ZmZjYXAuMTAuMS4xfmdlb2RlLjEwLjYuM35vYWsuMTEuMy4yfmNhcGNsdXN0ZXIuMTEuNi4xfnB1ZmZjYXAuMTIuMS4xfnRhbGxjYXAuMTIuMy4xfnN1bnBldGFsLjEzLjQuMX5jYXBjbHVzdGVyLjEzLjYuMX5vYWsuMTQuMi4yfmNhcGNsdXN0ZXIuMTQuNy4xfmNhcGNsdXN0ZXIuMTUuNi4xIn0"
+    "link": "play.html#g=eyJ2IjoxLCJuIjoiUm9ja2V0IFJhZGlzaCBSYWNlIiwibSI6IkludmVudG9yaXVtIExhYnMiLCJnIjoicm9ja2V0X3JhZGlzaCIsInQiOjEzOCwibCI6MC4zLCJwIjoib2FrLjAuMC4yfnB1ZmZjYXAuMC4xLjF-c3VucGV0YWwuMS41LjF-Y2FwY2x1c3Rlci4xLjYuMX5nZW9kZS4yLjUuM35vYWsuMy4wLjJ-Y2FwY2x1c3Rlci4zLjYuMX5wdWZmY2FwLjQuMS4xfnRhbGxjYXAuNC4zLjF-Y2FwY2x1c3Rlci41LjYuMX5zdW5wZXRhbC41LjcuMX5vYWsuNi4yLjJ-Y2FwY2x1c3Rlci43LjYuMX5wdWZmY2FwLjguMS4xfm9hay44LjMuMn5zdW5wZXRhbC45LjUuMX5jYXBjbHVzdGVyLjkuNi4xfnB1ZmZjYXAuMTAuMS4xfmdlb2RlLjEwLjYuM35vYWsuMTEuMy4yfmNhcGNsdXN0ZXIuMTEuNi4xfnB1ZmZjYXAuMTIuMS4xfnRhbGxjYXAuMTIuMy4xfnN1bnBldGFsLjEzLjQuMX5jYXBjbHVzdGVyLjEzLjYuMX5vYWsuMTQuMi4yfmNhcGNsdXN0ZXIuMTQuNy4xfmNhcGNsdXN0ZXIuMTUuNi4xfnB1ZmZjYXAuMTYuMS4xfm9hay4xNi4zLjJ-c3VucGV0YWwuMTcuNS4xfmNhcGNsdXN0ZXIuMTcuNi4xfnB1ZmZjYXAuMTguMS4xfmdlb2RlLjE4LjYuM35vYWsuMTkuMy4yfmNhcGNsdXN0ZXIuMTkuNi4xfnB1ZmZjYXAuMjAuMS4xfnRhbGxjYXAuMjAuMy4xfnN1bnBldGFsLjIxLjQuMX5jYXBjbHVzdGVyLjIxLjYuMSJ9"
   },
   {
     "share_code": "puddle-jumper-74",
@@ -1051,16 +1351,16 @@
     "gardener": "pip_sprout",
     "tempo": 100,
     "scale": "major_pentatonic",
-    "length_beats": 8,
+    "length_beats": 11,
     "tags": [
       "happy",
       "bouncy"
     ],
     "plant_mix": {
-      "tree": 2,
-      "mushroom": 8,
+      "tree": 3,
+      "mushroom": 11,
       "flower": 5,
-      "crystal": 5
+      "crystal": 9
     },
     "has_drums": true,
     "has_melody": true,
@@ -1075,7 +1375,7 @@
       "scale": "major_pentatonic",
       "root": "C4",
       "grid": {
-        "steps": 16,
+        "steps": 22,
         "rows": 8
       },
       "weather": "clear",
@@ -1201,12 +1501,60 @@
           "step": 14,
           "row": 5,
           "stage": 2
+        },
+        {
+          "type": "puffcap",
+          "step": 16,
+          "row": 1,
+          "stage": 1
+        },
+        {
+          "type": "puffball",
+          "step": 16,
+          "row": 3,
+          "stage": 1
+        },
+        {
+          "type": "shard",
+          "step": 16,
+          "row": 5,
+          "stage": 2
+        },
+        {
+          "type": "shard",
+          "step": 17,
+          "row": 4,
+          "stage": 2
+        },
+        {
+          "type": "shard",
+          "step": 18,
+          "row": 3,
+          "stage": 2
+        },
+        {
+          "type": "capcluster",
+          "step": 19,
+          "row": 5,
+          "stage": 1
+        },
+        {
+          "type": "tallcap",
+          "step": 20,
+          "row": 2,
+          "stage": 1
+        },
+        {
+          "type": "shard",
+          "step": 20,
+          "row": 4,
+          "stage": 2
         }
       ],
       "rules": [],
       "remixOf": null
     },
-    "link": "play.html#g=eyJ2IjoxLCJuIjoiUHVkZGxlIEp1bXBlciIsIm0iOiJJbnZlbnRvcml1bSBMYWJzIiwiZyI6InBpcF9zcHJvdXQiLCJ0IjoxMDAsImwiOjAuMzUsInAiOiJwdWZmYmFsbC4wLjAuMX5wdWZmY2FwLjAuMS4xfnR1bGlwLjAuMy4xfnR1bGlwLjEuNC4xfnR1bGlwLjIuNS4xfmNhcGNsdXN0ZXIuMy41LjF-dGFsbGNhcC40LjIuMX50dWxpcC40LjQuMX5wdWZmY2FwLjYuMS4xfnR1bGlwLjYuMy4xfnB1ZmZjYXAuOC4xLjF-cHVmZmJhbGwuOC4zLjF-c2hhcmQuOC41LjJ-c2hhcmQuOS40LjJ-c2hhcmQuMTAuMy4yfmNhcGNsdXN0ZXIuMTEuNS4xfnRhbGxjYXAuMTIuMi4xfnNoYXJkLjEyLjQuMn5wdWZmY2FwLjE0LjEuMX5zaGFyZC4xNC41LjIifQ"
+    "link": "play.html#g=eyJ2IjoxLCJuIjoiUHVkZGxlIEp1bXBlciIsIm0iOiJJbnZlbnRvcml1bSBMYWJzIiwiZyI6InBpcF9zcHJvdXQiLCJ0IjoxMDAsImwiOjAuMzUsInAiOiJwdWZmYmFsbC4wLjAuMX5wdWZmY2FwLjAuMS4xfnR1bGlwLjAuMy4xfnR1bGlwLjEuNC4xfnR1bGlwLjIuNS4xfmNhcGNsdXN0ZXIuMy41LjF-dGFsbGNhcC40LjIuMX50dWxpcC40LjQuMX5wdWZmY2FwLjYuMS4xfnR1bGlwLjYuMy4xfnB1ZmZjYXAuOC4xLjF-cHVmZmJhbGwuOC4zLjF-c2hhcmQuOC41LjJ-c2hhcmQuOS40LjJ-c2hhcmQuMTAuMy4yfmNhcGNsdXN0ZXIuMTEuNS4xfnRhbGxjYXAuMTIuMi4xfnNoYXJkLjEyLjQuMn5wdWZmY2FwLjE0LjEuMX5zaGFyZC4xNC41LjJ-cHVmZmNhcC4xNi4xLjF-cHVmZmJhbGwuMTYuMy4xfnNoYXJkLjE2LjUuMn5zaGFyZC4xNy40LjJ-c2hhcmQuMTguMy4yfmNhcGNsdXN0ZXIuMTkuNS4xfnRhbGxjYXAuMjAuMi4xfnNoYXJkLjIwLjQuMiJ9"
   },
   {
     "share_code": "dandelion-drift-86",
@@ -1216,16 +1564,16 @@
     "gardener": "dash_dandelion",
     "tempo": 96,
     "scale": "major_pentatonic",
-    "length_beats": 8,
+    "length_beats": 11,
     "tags": [
       "dreamy",
       "calm"
     ],
     "plant_mix": {
-      "tree": 2,
-      "fern": 2,
-      "flower": 5,
-      "mushroom": 2
+      "tree": 3,
+      "fern": 3,
+      "flower": 7,
+      "mushroom": 3
     },
     "has_drums": true,
     "has_melody": true,
@@ -1240,7 +1588,7 @@
       "scale": "major_pentatonic",
       "root": "C4",
       "grid": {
-        "steps": 16,
+        "steps": 22,
         "rows": 8
       },
       "weather": "clear",
@@ -1312,12 +1660,42 @@
           "step": 12,
           "row": 7,
           "stage": 1
+        },
+        {
+          "type": "fern",
+          "step": 16,
+          "row": 1,
+          "stage": 2
+        },
+        {
+          "type": "puffball",
+          "step": 16,
+          "row": 3,
+          "stage": 2
+        },
+        {
+          "type": "sunpetal",
+          "step": 17,
+          "row": 5,
+          "stage": 3
+        },
+        {
+          "type": "sunpetal",
+          "step": 20,
+          "row": 6,
+          "stage": 3
+        },
+        {
+          "type": "capcluster",
+          "step": 20,
+          "row": 7,
+          "stage": 1
         }
       ],
       "rules": [],
       "remixOf": null
     },
-    "link": "play.html#g=eyJ2IjoxLCJuIjoiRGFuZGVsaW9uIERyaWZ0IiwibSI6IkludmVudG9yaXVtIExhYnMiLCJnIjoiZGFzaF9kYW5kZWxpb24iLCJ0Ijo5NiwibCI6MC41NSwicCI6InB1ZmZiYWxsLjAuMC4yfmZlcm4uMC4zLjJ-c3VucGV0YWwuMC43LjN-c3VucGV0YWwuMy41LjN-Y2FwY2x1c3Rlci40LjcuMX5zdW5wZXRhbC42LjQuM35mZXJuLjguMS4yfnB1ZmZiYWxsLjguMy4yfnN1bnBldGFsLjkuNS4zfnN1bnBldGFsLjEyLjYuM35jYXBjbHVzdGVyLjEyLjcuMSJ9"
+    "link": "play.html#g=eyJ2IjoxLCJuIjoiRGFuZGVsaW9uIERyaWZ0IiwibSI6IkludmVudG9yaXVtIExhYnMiLCJnIjoiZGFzaF9kYW5kZWxpb24iLCJ0Ijo5NiwibCI6MC41NSwicCI6InB1ZmZiYWxsLjAuMC4yfmZlcm4uMC4zLjJ-c3VucGV0YWwuMC43LjN-c3VucGV0YWwuMy41LjN-Y2FwY2x1c3Rlci40LjcuMX5zdW5wZXRhbC42LjQuM35mZXJuLjguMS4yfnB1ZmZiYWxsLjguMy4yfnN1bnBldGFsLjkuNS4zfnN1bnBldGFsLjEyLjYuM35jYXBjbHVzdGVyLjEyLjcuMX5mZXJuLjE2LjEuMn5wdWZmYmFsbC4xNi4zLjJ-c3VucGV0YWwuMTcuNS4zfnN1bnBldGFsLjIwLjYuM35jYXBjbHVzdGVyLjIwLjcuMSJ9"
   },
   {
     "share_code": "tumble-boogie-91",
@@ -1327,15 +1705,15 @@
     "gardener": "tumble_toadstool",
     "tempo": 112,
     "scale": "major_pentatonic",
-    "length_beats": 8,
+    "length_beats": 11,
     "tags": [
       "funky",
       "bouncy"
     ],
     "plant_mix": {
-      "tree": 8,
-      "mushroom": 12,
-      "flower": 8
+      "tree": 11,
+      "mushroom": 17,
+      "flower": 11
     },
     "has_drums": true,
     "has_melody": true,
@@ -1350,7 +1728,7 @@
       "scale": "major_pentatonic",
       "root": "C4",
       "grid": {
-        "steps": 16,
+        "steps": 22,
         "rows": 8
       },
       "weather": "clear",
@@ -1524,12 +1902,78 @@
           "step": 15,
           "row": 6,
           "stage": 2
+        },
+        {
+          "type": "spire",
+          "step": 16,
+          "row": 0,
+          "stage": 2
+        },
+        {
+          "type": "puffcap",
+          "step": 16,
+          "row": 1,
+          "stage": 1
+        },
+        {
+          "type": "capcluster",
+          "step": 17,
+          "row": 6,
+          "stage": 2
+        },
+        {
+          "type": "tulip",
+          "step": 17,
+          "row": 7,
+          "stage": 1
+        },
+        {
+          "type": "spire",
+          "step": 18,
+          "row": 2,
+          "stage": 2
+        },
+        {
+          "type": "tulip",
+          "step": 19,
+          "row": 5,
+          "stage": 1
+        },
+        {
+          "type": "capcluster",
+          "step": 19,
+          "row": 6,
+          "stage": 2
+        },
+        {
+          "type": "tallcap",
+          "step": 20,
+          "row": 2,
+          "stage": 1
+        },
+        {
+          "type": "spire",
+          "step": 20,
+          "row": 3,
+          "stage": 2
+        },
+        {
+          "type": "tulip",
+          "step": 21,
+          "row": 4,
+          "stage": 1
+        },
+        {
+          "type": "capcluster",
+          "step": 21,
+          "row": 6,
+          "stage": 2
         }
       ],
       "rules": [],
       "remixOf": null
     },
-    "link": "play.html#g=eyJ2IjoxLCJuIjoiVHVtYmxlIEJvb2dpZSIsIm0iOiJJbnZlbnRvcml1bSBMYWJzIiwiZyI6InR1bWJsZV90b2Fkc3Rvb2wiLCJ0IjoxMTIsImwiOjAuNDUsInAiOiJzcGlyZS4wLjAuMn5wdWZmY2FwLjAuMS4xfnR1bGlwLjEuNS4xfmNhcGNsdXN0ZXIuMS42LjJ-c3BpcmUuMi4yLjJ-dHVsaXAuMy41LjF-Y2FwY2x1c3Rlci4zLjYuMn50YWxsY2FwLjQuMi4xfnNwaXJlLjQuMy4yfnR1bGlwLjUuNC4xfmNhcGNsdXN0ZXIuNS42LjJ-c3BpcmUuNi4yLjJ-dHVsaXAuNy41LjF-Y2FwY2x1c3Rlci43LjYuMn5zcGlyZS44LjAuMn5wdWZmY2FwLjguMS4xfmNhcGNsdXN0ZXIuOS42LjJ-dHVsaXAuOS43LjF-c3BpcmUuMTAuMi4yfnR1bGlwLjExLjUuMX5jYXBjbHVzdGVyLjExLjYuMn50YWxsY2FwLjEyLjIuMX5zcGlyZS4xMi4zLjJ-dHVsaXAuMTMuNC4xfmNhcGNsdXN0ZXIuMTMuNi4yfnNwaXJlLjE0LjEuMn50dWxpcC4xNS4zLjF-Y2FwY2x1c3Rlci4xNS42LjIifQ"
+    "link": "play.html#g=eyJ2IjoxLCJuIjoiVHVtYmxlIEJvb2dpZSIsIm0iOiJJbnZlbnRvcml1bSBMYWJzIiwiZyI6InR1bWJsZV90b2Fkc3Rvb2wiLCJ0IjoxMTIsImwiOjAuNDUsInAiOiJzcGlyZS4wLjAuMn5wdWZmY2FwLjAuMS4xfnR1bGlwLjEuNS4xfmNhcGNsdXN0ZXIuMS42LjJ-c3BpcmUuMi4yLjJ-dHVsaXAuMy41LjF-Y2FwY2x1c3Rlci4zLjYuMn50YWxsY2FwLjQuMi4xfnNwaXJlLjQuMy4yfnR1bGlwLjUuNC4xfmNhcGNsdXN0ZXIuNS42LjJ-c3BpcmUuNi4yLjJ-dHVsaXAuNy41LjF-Y2FwY2x1c3Rlci43LjYuMn5zcGlyZS44LjAuMn5wdWZmY2FwLjguMS4xfmNhcGNsdXN0ZXIuOS42LjJ-dHVsaXAuOS43LjF-c3BpcmUuMTAuMi4yfnR1bGlwLjExLjUuMX5jYXBjbHVzdGVyLjExLjYuMn50YWxsY2FwLjEyLjIuMX5zcGlyZS4xMi4zLjJ-dHVsaXAuMTMuNC4xfmNhcGNsdXN0ZXIuMTMuNi4yfnNwaXJlLjE0LjEuMn50dWxpcC4xNS4zLjF-Y2FwY2x1c3Rlci4xNS42LjJ-c3BpcmUuMTYuMC4yfnB1ZmZjYXAuMTYuMS4xfmNhcGNsdXN0ZXIuMTcuNi4yfnR1bGlwLjE3LjcuMX5zcGlyZS4xOC4yLjJ-dHVsaXAuMTkuNS4xfmNhcGNsdXN0ZXIuMTkuNi4yfnRhbGxjYXAuMjAuMi4xfnNwaXJlLjIwLjMuMn50dWxpcC4yMS40LjF-Y2FwY2x1c3Rlci4yMS42LjIifQ"
   },
   {
     "share_code": "lavender-night-19",
@@ -1539,17 +1983,17 @@
     "gardener": "lulu_lavender",
     "tempo": 80,
     "scale": "major_pentatonic",
-    "length_beats": 8,
+    "length_beats": 11,
     "tags": [
       "calm",
       "dreamy"
     ],
     "plant_mix": {
-      "fern": 2,
-      "tree": 2,
-      "crystal": 4,
-      "mushroom": 4,
-      "flower": 4
+      "fern": 3,
+      "tree": 3,
+      "crystal": 6,
+      "mushroom": 5,
+      "flower": 5
     },
     "has_drums": true,
     "has_melody": true,
@@ -1564,7 +2008,7 @@
       "scale": "major_pentatonic",
       "root": "C4",
       "grid": {
-        "steps": 16,
+        "steps": 22,
         "rows": 8
       },
       "weather": "clear",
@@ -1666,11 +2110,47 @@
           "step": 15,
           "row": 6,
           "stage": 1
+        },
+        {
+          "type": "oak",
+          "step": 16,
+          "row": 0,
+          "stage": 1
+        },
+        {
+          "type": "fern",
+          "step": 16,
+          "row": 3,
+          "stage": 3
+        },
+        {
+          "type": "geode",
+          "step": 18,
+          "row": 6,
+          "stage": 2
+        },
+        {
+          "type": "capcluster",
+          "step": 19,
+          "row": 6,
+          "stage": 1
+        },
+        {
+          "type": "bluebell",
+          "step": 20,
+          "row": 5,
+          "stage": 1
+        },
+        {
+          "type": "geode",
+          "step": 21,
+          "row": 4,
+          "stage": 2
         }
       ],
       "rules": [],
       "remixOf": null
     },
-    "link": "play.html#g=eyJ2IjoxLCJuIjoiTGF2ZW5kZXIgTmlnaHQgR2FyZGVuIiwibSI6IkludmVudG9yaXVtIExhYnMiLCJnIjoibHVsdV9sYXZlbmRlciIsInQiOjgwLCJsIjoxLCJwIjoiZmVybi4wLjAuM35vYWsuMC4yLjF-Z2VvZGUuMi43LjJ-Y2FwY2x1c3Rlci4zLjYuMX5ibHVlYmVsbC40LjMuMX5nZW9kZS41LjUuMn5ibHVlYmVsbC42LjIuMX5jYXBjbHVzdGVyLjcuNi4xfm9hay44LjAuMX5mZXJuLjguMy4zfmdlb2RlLjEwLjYuMn5jYXBjbHVzdGVyLjExLjYuMX5ibHVlYmVsbC4xMi41LjF-Z2VvZGUuMTMuNC4yfmJsdWViZWxsLjE0LjQuMX5jYXBjbHVzdGVyLjE1LjYuMSJ9"
+    "link": "play.html#g=eyJ2IjoxLCJuIjoiTGF2ZW5kZXIgTmlnaHQgR2FyZGVuIiwibSI6IkludmVudG9yaXVtIExhYnMiLCJnIjoibHVsdV9sYXZlbmRlciIsInQiOjgwLCJsIjoxLCJwIjoiZmVybi4wLjAuM35vYWsuMC4yLjF-Z2VvZGUuMi43LjJ-Y2FwY2x1c3Rlci4zLjYuMX5ibHVlYmVsbC40LjMuMX5nZW9kZS41LjUuMn5ibHVlYmVsbC42LjIuMX5jYXBjbHVzdGVyLjcuNi4xfm9hay44LjAuMX5mZXJuLjguMy4zfmdlb2RlLjEwLjYuMn5jYXBjbHVzdGVyLjExLjYuMX5ibHVlYmVsbC4xMi41LjF-Z2VvZGUuMTMuNC4yfmJsdWViZWxsLjE0LjQuMX5jYXBjbHVzdGVyLjE1LjYuMX5vYWsuMTYuMC4xfmZlcm4uMTYuMy4zfmdlb2RlLjE4LjYuMn5jYXBjbHVzdGVyLjE5LjYuMX5ibHVlYmVsbC4yMC41LjF-Z2VvZGUuMjEuNC4yIn0"
   }
 ]

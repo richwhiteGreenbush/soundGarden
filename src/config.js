@@ -28,15 +28,24 @@ export const DARK = {
   wood: '#6A4A63',
 };
 
-// 16 steps (columns, the beat) by 8 pitch rows. One tile = 1 world unit.
+// 22 steps (columns, the beat) by 8 pitch rows. One tile = 1 world unit.
 // Row 0 is nearest the camera (lowest note); row 7 is at the back (highest).
 export const GRID = {
-  steps: 16,
+  steps: 22,
   rows: 8,
   tile: 1,
   zCenter: -0.5,
   y: 0.16, // top of the soil bed
 };
+
+// The island, decor, Hazel's perch and camera were laid out around a 16-step grid (8 units each side of center).
+// WIDEN is how much further each side of the grid now reaches; those layouts push outward by it.
+export const WIDEN = (GRID.steps * GRID.tile) / 2 - 8;
+
+/** Push a layout x (designed for the 16-step grid) outward so it keeps its place beside a wider grid. */
+export function widenX(x) {
+  return x + Math.sign(x) * WIDEN * Math.min(1, Math.abs(x) / 7);
+}
 
 export function tileCenter(step, row, out = { x: 0, y: 0, z: 0 }) {
   out.x = (step - (GRID.steps - 1) / 2) * GRID.tile;
@@ -66,26 +75,28 @@ export const FAMILIES = {
 
 // glow: names of the model's materials that become neon. Everything else is dark toon.
 // height/width: normalized size in tiles at full growth (stage 3).
+// octave: size sets the register within a family: -1 the biggest plays an octave lower, 0 the middle one,
+// +1 the smallest an octave higher. Same note name, so every garden stays in the scale. (See AudioEngine.)
 export const PLANT_TYPES = [
-  { id: 'tulip', family: 'flower', name: 'Glow Tulip', model: 'flower_redA', glow: ['colorRed'], height: 1.23, width: 0.84 },
-  { id: 'bluebell', family: 'flower', name: 'Moonbell', model: 'flower_purpleB', glow: ['colorPurple'], height: 1.1, width: 0.9 },
-  { id: 'sunpetal', family: 'flower', name: 'Starpetal', model: 'flower_yellowC', glow: ['colorYellow', 'colorWhite'], height: 0.91, width: 0.9 },
+  { id: 'tulip', family: 'flower', name: 'Glow Tulip', model: 'flower_redA', glow: ['colorRed'], height: 1.23, width: 0.84, octave: -1 },
+  { id: 'bluebell', family: 'flower', name: 'Moonbell', model: 'flower_purpleB', glow: ['colorPurple'], height: 1.1, width: 0.9, octave: 0 },
+  { id: 'sunpetal', family: 'flower', name: 'Starpetal', model: 'flower_yellowC', glow: ['colorYellow', 'colorWhite'], height: 0.91, width: 0.9, octave: 1 },
 
-  { id: 'puffcap', family: 'mushroom', name: 'Puffcap', model: 'mushroom_red', glow: ['colorRed'], height: 0.98, width: 0.9 },
-  { id: 'tallcap', family: 'mushroom', name: 'Tallcap', model: 'mushroom_tanTall', glow: ['colorTan'], height: 1.17, width: 0.72 },
-  { id: 'capcluster', family: 'mushroom', name: 'Cap Cluster', model: 'mushroom_redGroup', glow: ['colorRed'], height: 0.98, width: 0.98 },
+  { id: 'puffcap', family: 'mushroom', name: 'Puffcap', model: 'mushroom_red', glow: ['colorRed'], height: 0.98, width: 0.9, octave: -1 },
+  { id: 'tallcap', family: 'mushroom', name: 'Tallcap', model: 'mushroom_tanTall', glow: ['colorTan'], height: 1.17, width: 0.72, octave: 0 },
+  { id: 'capcluster', family: 'mushroom', name: 'Cap Cluster', model: 'mushroom_redGroup', glow: ['colorRed'], height: 0.98, width: 0.98, octave: 1 },
 
-  { id: 'oak', family: 'tree', name: 'Hum Oak', model: 'tree_oak', glow: ['leafsGreen'], height: 2.21, width: 0.98 },
-  { id: 'puffball', family: 'tree', name: 'Puffball Tree', model: 'tree_fat', glow: ['leafsGreen'], height: 1.95, width: 0.98 },
-  { id: 'spire', family: 'tree', name: 'Bass Spire', model: 'tree_default', glow: ['leafsGreen'], height: 2.47, width: 0.98 },
+  { id: 'oak', family: 'tree', name: 'Hum Oak', model: 'tree_oak', glow: ['leafsGreen'], height: 2.21, width: 0.98, octave: 0 },
+  { id: 'puffball', family: 'tree', name: 'Puffball Tree', model: 'tree_fat', glow: ['leafsGreen'], height: 1.95, width: 0.98, octave: 1 },
+  { id: 'spire', family: 'tree', name: 'Bass Spire', model: 'tree_default', glow: ['leafsGreen'], height: 2.47, width: 0.98, octave: -1 },
 
-  { id: 'fern', family: 'fern', name: 'Wave Fern', model: 'plant_flatTall', glow: ['leafsGreen'], height: 1.1, width: 0.98 },
-  { id: 'leafy', family: 'fern', name: 'Hush Leaves', model: 'grass_leafsLarge', glow: ['grass'], height: 0.72, width: 0.98 },
-  { id: 'bamboo', family: 'fern', name: 'Drone Reed', model: 'crops_bambooStageB', glow: ['grass'], height: 1.43, width: 0.9 },
+  { id: 'fern', family: 'fern', name: 'Wave Fern', model: 'plant_flatTall', glow: ['leafsGreen'], height: 1.1, width: 0.98, octave: 0 },
+  { id: 'leafy', family: 'fern', name: 'Hush Leaves', model: 'grass_leafsLarge', glow: ['grass'], height: 0.72, width: 0.98, octave: 1 },
+  { id: 'bamboo', family: 'fern', name: 'Drone Reed', model: 'crops_bambooStageB', glow: ['grass'], height: 1.43, width: 0.9, octave: -1 },
 
-  { id: 'shard', family: 'crystal', name: 'Shard', model: 'crystal:0', height: 1.17, width: 0.84 },
-  { id: 'geode', family: 'crystal', name: 'Geode', model: 'crystal:1', height: 0.98, width: 0.96 },
-  { id: 'prism', family: 'crystal', name: 'Prism Spire', model: 'crystal:2', height: 1.43, width: 0.84 },
+  { id: 'shard', family: 'crystal', name: 'Shard', model: 'crystal:0', height: 1.17, width: 0.84, octave: 0 },
+  { id: 'geode', family: 'crystal', name: 'Geode', model: 'crystal:1', height: 0.98, width: 0.96, octave: 1 },
+  { id: 'prism', family: 'crystal', name: 'Prism Spire', model: 'crystal:2', height: 1.43, width: 0.84, octave: -1 },
 ];
 
 export const PLANT_BY_ID = Object.fromEntries(PLANT_TYPES.map((p) => [p.id, p]));

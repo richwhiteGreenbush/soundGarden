@@ -1,7 +1,7 @@
 // Ambient life: butterflies (one InstancedMesh, wings flap in the vertex shader) and fireflies (one Points).
 // Just 2 draw calls. They never block building, and they stay on in calm mode.
 import * as THREE from 'three';
-import { PALETTE } from '../config.js';
+import { PALETTE, WIDEN } from '../config.js';
 import { insideIsland } from './island.js';
 
 const BUTTERFLIES = 14;
@@ -40,7 +40,7 @@ function butterflyGeometry() {
 
 function randomIslandPoint(yMin, yMax) {
   for (let k = 0; k < 50; k++) {
-    const x = (Math.random() - 0.5) * 24, z = (Math.random() - 0.5) * 15;
+    const x = (Math.random() - 0.5) * (24 + 2 * WIDEN), z = (Math.random() - 0.5) * 15;
     if (insideIsland(x, z, 1)) return new THREE.Vector3(x, yMin + Math.random() * (yMax - yMin), z);
   }
   return new THREE.Vector3(0, yMin, 0);

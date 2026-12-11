@@ -3,7 +3,7 @@ import './ui/styles.css';
 import * as THREE from 'three';
 import CameraControls from 'camera-controls';
 
-import { GRID, PALETTE, FAMILIES, PLANT_BY_ID, PLANT_TYPES, GROW_AT } from './config.js';
+import { GRID, WIDEN, PALETTE, FAMILIES, PLANT_BY_ID, PLANT_TYPES, GROW_AT } from './config.js';
 import { SHARED } from './scene/toon.js';
 import { buildWorld } from './scene/island.js';
 import { buildGridFloor } from './scene/gridFloor.js';
@@ -89,13 +89,15 @@ controls.maxPolarAngle = 1.28;
 controls.minAzimuthAngle = -1.1;
 controls.maxAzimuthAngle = 1.1;
 controls.dollyToCursor = true;
-controls.setBoundary(new THREE.Box3(new THREE.Vector3(-7, -1, -5), new THREE.Vector3(7, 3, 4)));
+controls.setBoundary(new THREE.Box3(new THREE.Vector3(-7 - WIDEN, -1, -5), new THREE.Vector3(7 + WIDEN, 3, 4)));
 controls.mouseButtons.right = CameraControls.ACTION.TRUCK;
 controls.touches.two = CameraControls.ACTION.TOUCH_DOLLY_TRUCK;
 
 function homeCamera(animate = false) {
   const aspect = innerWidth / innerHeight;
-  const dist = 23.5 * Math.max(1, 1.55 / aspect);
+  // On narrow screens the island's width sets the distance; it's wider when the grid is (see WIDEN).
+  const widthFit = 1.55 * ((13.4 + WIDEN) / 13.4);
+  const dist = 23.5 * Math.max(1, widthFit / aspect);
   const polar = 1.02, az = 0;
   controls.setLookAt(
     Math.sin(az) * Math.sin(polar) * dist,
@@ -342,6 +344,9 @@ Object.assign(app, {
   setHushed(on) {
     tutor.setHushed(on);
     ui.hushed = on;
+  },
+  seedPicked(id) {
+    audio.sample(id); // a taste of the seed's sound, on G
   },
   toolChanged() {
     pickedTile = null;

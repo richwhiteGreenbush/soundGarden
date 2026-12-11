@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS sounds (
   gardener       TEXT    NOT NULL,                        -- one of the 10 gardener ids
   tempo          INTEGER NOT NULL,
   scale          TEXT    NOT NULL DEFAULT 'major_pentatonic',
-  length_beats   INTEGER NOT NULL DEFAULT 8,              -- 16 steps of 8th notes = 8 beats
+  length_beats   INTEGER NOT NULL DEFAULT 8,              -- songs written for 16 steps of 8th notes = 8 beats (grid is now 22 steps = 11 beats)
   tags           TEXT    NOT NULL DEFAULT '',             -- space-separated mood/style tags: happy calm spooky funky dreamy bouncy
   plant_mix      TEXT    NOT NULL DEFAULT '{}',           -- JSON counts per family, e.g. {"flower":6,"mushroom":4}
   has_drums      INTEGER NOT NULL DEFAULT 0,

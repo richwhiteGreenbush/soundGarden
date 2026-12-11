@@ -7,7 +7,7 @@
 The full product plan is `docs/Sound-Garden-Build-Plan.md`.
 
 ## What this is
-An Inventorium Labs digital playground: a cartoon 3D floating island where kids plant a 16×8 grid garden.
+An Inventorium Labs digital playground: a cartoon 3D floating island where kids plant a 22×8 grid garden.
 A gardener character walks across it like a playhead and every plant it passes plays a note.
 Free, no install, no sign-up, Chromebook-friendly.
 

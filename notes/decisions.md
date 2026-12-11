@@ -2,12 +2,15 @@
 
 | Decision | Why |
 |---|---|
-| One step = an **8th note** (16 steps = 2 bars) | 16th-note steps made the gardener hop 6×/second at 96 BPM: frantic. 8ths feel relaxed and still groove. |
+| One step = an **8th note** (22 steps = 11 beats) | 16th-note steps made the gardener hop 6×/second at 96 BPM: frantic. 8ths feel relaxed and still groove. |
 | Gardener walks a **path in front of row 0**, not over the tiles | Never blocks plants or clicks, and the column highlight shows what's playing. |
 | Visual playhead is **computed from the transport** each frame | No drift between sound and hop, even after tab switches or slow frames. Note triggers use `Tone.Draw`. |
 | Row 0 at the front, row 7 at the back | "Higher" rows read as further up the screen. |
 | Trees only in rows 0–3 | Plan says bass is low rows only. Placing elsewhere shows a toast + Hazel hint. |
 | Mushroom drum by row: 0–1 kick, 2–3 snare, 4–5 wood block, 6–7 hi-hat | Plan: pitch row picks the drum. One hit per drum per step (deduped). |
+| Grid widened from **16 to 22 steps** (2026-12-10) | Asked for more room to build songs. `GRID.steps` drives the grid, stones, audio loop and saves; the island, decor, Hazel's perch and camera were hand-placed for 16, so they push outward by `WIDEN` / `widenX()` in `config.js`. Old 16-step gardens and links still load (the extra steps are empty). |
+| Picking a seed plays a **sample on G** | Lets kids hear each family before planting. Fixed pitch (not a row) because a seed in the tray has no row yet; G is in C major pentatonic. |
+| **Size sets the octave** within a family (2026-12-10) | Asked for: the biggest plant plays an octave lower, the smallest an octave higher (`octave` in `PLANT_TYPES`). Same note name, so every garden stays in the scale and "higher row = higher note" still holds. Exceptions for small speakers: trees keep today's bass for the biggest and step *up* (spire G2, oak G3, puffball G4 on row 3); kick and snare body only go up (smallest mushroom); snare rattle and hi-hat change filter brightness instead. Mushroom "size" is by eye: Puffcap big, Tallcap middle, Cap Cluster small. |
 | **Synths only**, no samples | Zero download, nothing to license, easy `Tone.Offline` later. Budget allows samples later if wanted. |
 | Crystals, props and Hazel are **procedural** | The Nature Kit has no crystals; no Hazel model exists yet. All restyle-able in code. Swap Hazel for a real model when Edusim's is available. |
 | Plants are **InstancedMesh per type** with a per-instance `aGlow` attribute | Fixed draw calls regardless of plant count; each plant still glows and bounces on its own. |
